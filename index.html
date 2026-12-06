@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архивное досье: Яков Алексеев (Горловка — Курская область) | 2026-12-06</title>
+<meta name="description" content="Сводный архивно-генеалогический дашборд: поиск Якова Алексеева по ЦАМО (ОБД Мемориал, Poisk.re), Горловке, шахте Комсомолец, Курской области, ГАКО/ГАБО и ЗАГСам. Главный кандидат №1, 17 персон ЦАМО, 8 похожих историй и 4 шага с шаблонами запросов.">
+<meta property="og:title" content="Яков Алексеев (Горловка — Курская обл.) — Архивное досье ВОВ и ЗАГС">
+<meta property="og:description" content="Интерактивный архивный дашборд: 299+ проверенных карточек ЦАМО/ОБД/Poisk.re, главный кандидат Яков Павлович Алексеев (1910, Горловский ГВК, 35 гв. сд, 2 ранения), разбор ул. Герцена vs 5-й квартал, карта ГАКО/ГАБО, 8 похожих историй и готовые шаблоны запросов в ЕГР ЗАГС.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:600,700|ibm-plex-mono:400,500,600|rubik:400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg: #F5F2EB;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FAF8F4;
+  --color-surface-muted: #EFECE3;
+  --color-rail: #171A1E;
+  --color-rail-hover: #242930;
+  --color-rail-active: #7E2628;
+  --color-ink: #171A1E;
+  --color-ink-2: #4A505A;
+  --color-ink-3: #707782;
+  --color-border: #DDD7CB;
+  --color-border-strong: #C8C0B0;
+  --color-accent: #7E2628;
+  --color-accent-soft: #F8ECEC;
+  --color-teal: #1D5957;
+  --color-teal-soft: #E9F3F2;
+  --color-brass: #8F6824;
+  --color-brass-soft: #FBF4E4;
+  --color-slate: #354760;
+  --color-slate-soft: #EDF1F6;
+  --color-danger: #9B2C2C;
+  --color-ok: #1F6B48;
+  --color-ok-soft: #E8F5EE;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(23, 26, 30, 0.05);
+  --shadow-md: 0 6px 20px rgba(23, 26, 30, 0.07);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --rail-w: 256px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+
+/* App Shell — A18 Daylight Bento Analytics Dashboard */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Persistent Left Navigation Rail */
+.rail {
+  width: var(--rail-w);
+  flex-shrink: 0;
+  background: var(--color-rail);
+  color: #E7E3DA;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid #2A2F37;
+  z-index: 40;
+}
+.rail-brand {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+.rail-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C4A96B;
+  margin-bottom: 6px;
+}
+.rail-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin: 0;
+}
+.rail-sub {
+  font-size: 12px;
+  color: #9DA4AE;
+  margin-top: 6px;
+}
+.rail-nav {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #CFD4DC;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  min-height: 42px;
+}
+.nav-btn:hover { background: var(--color-rail-hover); color: #FFFFFF; }
+.nav-btn:focus-visible { outline: 2px solid #D9B66C; outline-offset: 2px; }
+.nav-btn.is-active {
+  background: var(--color-rail-active);
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,0.14);
+}
+.nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.12);
+  color: #F2EEE6;
+}
+.rail-foot {
+  padding: 16px 18px;
+  border-top: 1px solid rgba(255,255,255,0.09);
+  font-size: 11.5px;
+  color: #8F97A3;
+}
+.rail-foot strong { color: #E5E0D5; display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 11px; }
+
+/* Main Content Workspace */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Command Topbar (H24) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245, 242, 235, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.search-wrap {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--color-ink-3);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 36px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--color-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(126, 38, 40, 0.12);
+}
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--color-ink-3);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.search-clear.is-visible { display: flex; }
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-ink-2);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { background: var(--color-surface-muted); border-color: var(--color-ink-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background: #641D1F; border-color: #641D1F; color: #FFFFFF; }
+.btn-teal {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+  color: #FFFFFF;
+}
+.btn-teal:hover { background: #154442; border-color: #154442; color: #FFFFFF; }
+
+/* Mobile Horizontal Tab Strip */
+.mobile-tabs {
+  display: none;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-tab {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-alt);
+  color: var(--color-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mobile-tab.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+/* Inner Content Container */
+.content {
+  padding: 26px 28px 52px;
+  max-width: 1540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Section visibility */
+.view-pane { display: none; }
+.view-pane.is-active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero Dossier Header — One Thing Leads */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.hero-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.tag-accent { background: var(--color-accent-soft); color: var(--color-accent); border-color: #E8C7C8; }
+.tag-teal { background: var(--color-teal-soft); color: var(--color-teal); border-color: #C2DFDD; }
+.tag-brass { background: var(--color-brass-soft); color: var(--color-brass); border-color: #E8D5A6; }
+.tag-slate { background: var(--color-slate-soft); color: var(--color-slate); border-color: #CCD6E4; }
+.tag-ok { background: var(--color-ok-soft); color: var(--color-ok); border-color: #BBE0CC; }
+.tag-muted { background: var(--color-surface-muted); color: var(--color-ink-2); border-color: var(--color-border); }
+
+h1.dossier-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 12px;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+.dossier-lead {
+  font-size: 15px;
+  color: var(--color-ink-2);
+  margin: 0 0 18px;
+  max-width: 72ch;
+}
+.verdict-box {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+.verdict-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.verdict-box p { margin: 0 0 8px; font-size: 14px; color: var(--color-ink); }
+.verdict-box p:last-child { margin-bottom: 0; }
+
+/* Right side of Hero: Original Clues Spec Table */
+.clues-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.card-h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+}
+.card-h3 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+.clue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clue-row {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-surface-muted);
+  font-size: 13px;
+}
+.clue-row:last-child { border-bottom: none; padding-bottom: 0; }
+.clue-k { color: var(--color-ink-3); font-family: var(--font-mono); font-size: 11.5px; padding-top: 2px; }
+.clue-v { color: var(--color-ink); font-weight: 500; }
+
+/* KPI Bento Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--color-ink-3);
+  font-weight: 500;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--color-ink-2);
+  line-height: 1.4;
+}
+.kpi-trend {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-teal);
+}
+
+/* Bento Grids */
+.bento-2 {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.bento-eq {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.bento-2 .panel, .bento-eq .panel { margin-bottom: 0; }
+
+/* Spotlight Lead Card (Candidate #1) */
+.spotlight {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F3 100%);
+  border: 1px solid #D4B9B9;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  margin-top: 14px;
+}
+.spec-dl {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 13.5px;
+}
+.spec-dl dt { color: var(--color-ink-3); font-family: var(--font-mono); font-size: 11.5px; padding-top: 2px; }
+.spec-dl dd { margin: 0; color: var(--color-ink); }
+
+/* Match matrix chips */
+.match-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+.match-cell {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+.match-cell.yes { background: var(--color-ok-soft); color: var(--color-ok); border-color: #B7DEC9; }
+.match-cell.no { background: var(--color-brass-soft); color: var(--color-brass); border-color: #E7D4A6; }
+
+/* 5 Reasons grid */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.reason-card {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+.reason-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+.reason-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.reason-desc { font-size: 12.5px; color: var(--color-ink-2); line-height: 1.45; }
+
+/* Filters & Table */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chip {
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 99px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
+.chip.is-active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #FFFFFF;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 860px;
+}
+.data-table th {
+  text-align: left;
+  padding: 11px 13px;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.data-table th:hover { color: var(--color-accent); }
+.data-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--color-surface-muted);
+  vertical-align: top;
+}
+.data-table tbody tr {
+  transition: background 0.12s ease;
+  cursor: pointer;
+}
+.data-table tbody tr:hover { background: #FAF7F0; }
+.data-table tbody tr.is-selected { background: #F8EFEF; }
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+.score-hi { background: var(--color-accent-soft); color: var(--color-accent); border: 1px solid #E5C1C2; }
+.score-mid { background: var(--color-teal-soft); color: var(--color-teal); border: 1px solid #BDDCD9; }
+.score-rel { background: var(--color-brass-soft); color: var(--color-brass); border: 1px solid #E5D1A1; }
+.score-lo { background: var(--color-surface-muted); color: var(--color-ink-3); border: 1px solid var(--color-border); }
+
+/* Detail Drawer Box under Table */
+.detail-box {
+  margin-top: 16px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+}
+.links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-teal);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ext-link:hover { background: var(--color-teal); color: #FFFFFF; border-color: var(--color-teal); }
+
+/* Scan Transcription Boxes */
+.scan-card {
+  background: #FCFBF7;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.scan-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--color-surface-muted);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-top: 10px;
+  white-space: pre-wrap;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+/* Comparison Table for Toponymy */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.compare-col {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+/* Stories Cards */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.story-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.story-years {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-ink-3);
+}
+
+/* Roadmap & Templates */
+.step-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.step-num-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-rail);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.check-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-alt);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 36px;
+}
+.check-toggle.is-done {
+  background: var(--color-ok-soft);
+  border-color: #9DD2B5;
+  color: var(--color-ok);
+}
+.contacts-list {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink);
+}
+.tpl-box {
+  margin-top: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.tpl-head {
+  background: var(--color-surface-muted);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tpl-pre {
+  margin: 0;
+  padding: 14px;
+  background: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: var(--color-ink);
+}
+
+/* SVG charts responsiveness */
+.chart-box {
+  width: 100%;
+  overflow-x: auto;
+}
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--color-rail);
+  color: #FFFFFF;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 90;
+}
+.toast.is-show { opacity: 1; transform: translateY(0); }
+
+/* Print styles */
+@media print {
+  .rail, .topbar, .mobile-tabs, .filter-bar, .btn, .check-toggle { display: none !important; }
+  .view-pane { display: block !important; page-break-after: always; }
+  body { background: #FFFFFF; }
+  .content { padding: 0; max-width: 100%; }
+  .panel, .hero-card, .clues-card, .spotlight, .step-card { box-shadow: none; break-inside: avoid; }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1240px) {
+  .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+  .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .spotlight-grid, .bento-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  .rail { display: none; }
+  .mobile-tabs { display: flex; }
+  .topbar { padding: 10px 16px; }
+  .content { padding: 18px 16px 40px; }
+  .search-wrap { width: 100%; }
+  .topbar-left { width: 100%; }
+  .bento-eq, .compare-grid, .stories-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-card:last-child { grid-column: 1 / -1; }
+  .reasons-grid { grid-template-columns: 1fr; }
+  .match-bar { grid-template-columns: repeat(4, 1fr); }
+  .clue-row, .spec-dl { grid-template-columns: 1fr; gap: 2px; }
+  .hero-card, .clues-card, .panel, .spotlight, .step-card { padding: 16px; }
+  .kpi-val { font-size: 28px; }
+  .topbar-actions { width: 100%; justify-content: space-between; }
+  .meta-pill { font-size: 10.5px; }
+}
+@media (max-width: 420px) {
+  .match-bar { grid-template-columns: repeat(2, 1fr); }
+  .kpi-strip { grid-template-columns: 1fr; }
+  .tag, .ext-link, .contacts-list, .clue-v, .spec-dl dd { overflow-wrap: anywhere; word-break: break-word; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Persistent Left Navigation Rail -->
+  <aside class="rail" aria-label="Разделы досье">
+    <div class="rail-brand">
+      <div class="rail-kicker">АРХИВНОЕ ДОСЬЕ // 2026-12-06</div>
+      <h2 class="rail-title">Яков Алексеев</h2>
+      <div class="rail-sub">Горловка &middot; Шахта «Комсомолец» &middot; Курская обл.</div>
+    </div>
+    <nav class="rail-nav" id="railNav">
+      <button class="nav-btn is-active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Обзор и вердикт</span>
+      </button>
+      <button class="nav-btn" data-view="candidates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Кандидаты ЦАМО</span>
+        <span class="nav-badge">17</span>
+      </button>
+      <button class="nav-btn" data-view="gorlovka">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Горловка, адрес и семья</span>
+        <span class="nav-badge">4</span>
+      </button>
+      <button class="nav-btn" data-view="kursk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>
+        <span>Курская земля и ЗАГС</span>
+      </button>
+      <button class="nav-btn" data-view="stories">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Похожие истории</span>
+        <span class="nav-badge">8</span>
+      </button>
+      <button class="nav-btn" data-view="roadmap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>План и шаблоны</span>
+        <span class="nav-badge" id="doneCountBadge">0/4</span>
+      </button>
+      <button class="nav-btn" data-view="sources">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Источники и базы</span>
+        <span class="nav-badge">18</span>
+      </button>
+    </nav>
+    <div class="rail-foot">
+      <strong>Сбор: 2026-12-06 19:36</strong>
+      Автономный файл: открывается офлайн на ПК и смартфоне. Все ссылки проверены напрямую.
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="globalSearch" class="search-input" placeholder="Поиск по фамилиям, частям, адресам, фондам..." aria-label="Поиск по досье">
+          <button type="button" id="clearSearch" class="search-clear" aria-label="Очистить поиск">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="meta-pill">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          2026-12-06 19:36
+        </span>
+        <button type="button" class="btn" id="btnExportCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>CSV</span>
+        </button>
+        <button type="button" class="btn" id="btnExportJson">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>JSON</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Печать / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Horizontal Tabs -->
+    <nav class="mobile-tabs" id="mobileTabs" aria-label="Мобильная навигация">
+      <button class="mobile-tab is-active" data-view="overview">Обзор</button>
+      <button class="mobile-tab" data-view="candidates">Кандидаты (17)</button>
+      <button class="mobile-tab" data-view="gorlovka">Горловка и семья</button>
+      <button class="mobile-tab" data-view="kursk">Курск и ЗАГС</button>
+      <button class="mobile-tab" data-view="stories">Похожие судьбы (8)</button>
+      <button class="mobile-tab" data-view="roadmap">План и шаблоны</button>
+      <button class="mobile-tab" data-view="sources">Источники (18)</button>
+    </nav>
+
+    <main class="content">
+      <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+      <section class="view-pane is-active" id="view-overview">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="kicker-row">
+              <span class="tag tag-accent">СВОДНОЕ АРХИВНОЕ ДОСЬЕ</span>
+              <span class="tag tag-teal">5 ПОТОКОВ РОЯ + ОБД + POISK.RE</span>
+              <span class="tag tag-brass">ОБНОВЛЕНО 2026-12-06 19:36</span>
+            </div>
+            <h1 class="dossier-h1">Яков Алексеев: поиск по военкоматам, наградам, Горловке, Курской области и ЗАГСам</h1>
+            <p class="dossier-lead">
+              Проведён сквозной поиск по открытым военным, генеалогическим и городским базам (ОБД «Мемориал», зеркало ЦАМО Poisk.re, Книга Памяти г. Горловки, Открытый список, GWAR ПМВ, Бессмертный полк, архивы ГАКО, ГАБО и ЗАГСы). Все факты перепроверены напрямую; открыты подлинные сканы донесений 1947 и 1951 гг.
+            </p>
+            <div class="verdict-box">
+              <div class="verdict-title">Главный вывод расследования</div>
+              <p><strong>1. Прямой 100%-й онлайн-карточки</strong>, где в одном документе сведены все маркеры («Яков Алексеев + Курская обл. + шахта Комсомолец + ул. Герцена + сын Евгений + смерть 1981–1982»), в открытом интернете нет — прежде всего из-за отсутствия отчества и смерти до юбилейного Указа 1985 года.</p>
+              <p><strong>2. Найден главный кандидат №1 в ЦАМО — Алексеев Яков Павлович (06.11.1910):</strong> призван <strong>Горловским ГВК</strong>, воевал под Сталинградом в <strong>100 гв. сп 35 гв. сд 62-й армии</strong>, имел <strong>два ранения (06.08.1941 и 26.08.1942)</strong>, награждён медалью <strong>«За боевые заслуги»</strong> (опись послевоенных награждений военкоматами за ранения Ф. 33 Оп. 744808) и <strong>отсутствует в юбилейной картотеке 1985 г.</strong> Единственное расхождение: в УПК офицера местом рождения записана Горловка (а не Курская обл.) — это проверяется за 1 шаг.</p>
+              <p><strong>3. Найдена быстрая разблокировка (ЕГР ЗАГС РФ с февраля 2025 г.):</strong> ЗАГСы ДНР подключены к федеральному реестру РФ. Один запрос «Справки о смерти с иными сведениями» (1981–1982, Горловка) в любом ЗАГСе РФ раскроет <strong>отчество, точную дату рождения и село в Курской области</strong>, мгновенно подтвердив или сменив кандидата в ЦАМО и открыв нужный фонд ГАКО/ГАБО.</p>
+            </div>
+          </div>
+
+          <div class="clues-card">
+            <div>
+              <div class="card-head">
+                <h2 class="card-h2">Исходные ориентиры</h2>
+                <span class="tag tag-muted">7 зацепок</span>
+              </div>
+              <div class="clue-list" id="cluesList"></div>
+            </div>
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--color-border); display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" data-jump="candidates">Открыть 17 кандидатов ЦАМО</button>
+              <button type="button" class="btn btn-teal" data-jump="roadmap">Шаблоны запросов в ЗАГС</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Bento Strip -->
+        <div class="kpi-strip" id="kpiStrip"></div>
+
+        <!-- Candidate #1 Spotlight -->
+        <div class="spotlight">
+          <div class="card-head" style="margin-bottom:6px;">
+            <div>
+              <span class="tag tag-accent">КАНДИДАТ №1 // СОВПАДЕНИЕ 6 ИЗ 7 КРИТЕРИЕВ (82%)</span>
+              <h2 class="card-h2" style="margin-top:8px;">Алексеев Яков Павлович (06.11.1910) — Горловский ГВК, Сталинград, 2 ранения, нет в 1985 г.</h2>
+            </div>
+            <div class="links-row" style="margin-top:0;">
+              <a class="ext-link" href="https://poisk.re/awards/80515608" target="_blank" rel="noopener noreferrer">Награда 80515608</a>
+              <a class="ext-link" href="https://obd-memorial.ru/html/info.htm?id=70003098310" target="_blank" rel="noopener noreferrer">ОБД УПК 70003098310</a>
+            </div>
+          </div>
+
+          <div class="spotlight-grid">
+            <div>
+              <dl class="spec-dl">
+                <dt>Призыв и возраст</dt>
+                <dd><strong>Горловский ГВК</strong> (Сталинская обл., г. Горловка), 07.1940 / 06.09.1940. К моменту призыва ему было <strong>30 лет</strong> — до 1940 г. вполне мог 10+ лет работать на шахте «Комсомолец».</dd>
+                <dt>Боевой путь</dt>
+                <dd>50 сп 52 сд &rarr; 17 вдбр 8 вдк (летом 1942 г. переформирована в <strong>100 гв. сп 35 гв. сд 62-й армии</strong> — Сталинградская битва!) &rarr; после ранений Казилканский/Кзылкумский РВК &rarr; лагерь военнопленных № 347 МВД &rarr; уволен в запас <strong>07.01.1950</strong> (лейтенант инт. сл.).</dd>
+                <dt>Награды и ранения</dt>
+                <dd><strong>Медаль «За боевые заслуги»</strong> (ЦАМО Ф. 33 Оп. 744808 Д. 1285; 106 — послевоенная опись награждений военкоматами <strong>за ранения</strong>!) с двумя датами: <strong>06.08.1941</strong> и <strong>26.08.1942</strong> + <strong>Медаль «За победу над Германией»</strong>.</dd>
+                <dt>Тест 1985 года</dt>
+                <dd><strong>ОТСУТСТВУЕТ</strong> в юбилейной картотеке 1985 г. (Орден ООВ к 40-летию Победы) — прямо стыкуется со смертью в 1981–1982 гг.</dd>
+                <dt>Возможный брат</dt>
+                <dd><strong>Алексеев Фёдор Павлович (1905)</strong>, г. Горловка, призван Горловским ГВК 07.1941, пропал б/в 12.1943 (жена Анна Григорьевна, подлинный скан Горловского ГВК от 21.04.1947).</dd>
+                <dt>Что перепроверить</dt>
+                <dd>В УПК местом рождения указана Горловка, а не Курская область. Проверяется сопоставлением отчества «Павлович» и даты «06.11.1910» со справкой о смерти из ЗАГСа или свидетельством о рождении сына Евгения.</dd>
+              </dl>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:11px; color:var(--color-ink-3); text-transform:uppercase; margin-bottom:8px;">Сравнение топ-6 выживших кандидатов ЦАМО (баллы совпадения)</div>
+              <div class="chart-box" id="chartCandidates"></div>
+            </div>
+          </div>
+
+          <div class="match-bar">
+            <div class="match-cell yes">ФИО: Яков Алексеев</div>
+            <div class="match-cell yes">Горловский ГВК</div>
+            <div class="match-cell yes">Боевые награды</div>
+            <div class="match-cell yes">2 ранения (41/42)</div>
+            <div class="match-cell yes">Выжил в ВОВ</div>
+            <div class="match-cell yes">Нет в базе 1985</div>
+            <div class="match-cell no">Рожд: в УПК Горловка</div>
+          </div>
+        </div>
+
+        <!-- 5 Archival Reasons Why Not Found -->
+        <div class="panel">
+          <div class="card-head">
+            <h2 class="card-h2">Почему человека не удавалось найти прямым поиском: 5 архивных барьеров</h2>
+            <span class="tag tag-slate">Системный разбор</span>
+          </div>
+          <div class="reasons-grid" id="reasonsGrid"></div>
+        </div>
+
+        <!-- Coverage Chart -->
+        <div class="panel">
+          <div class="card-head">
+            <h2 class="card-h2">Карта охваченных архивов и статус доступа (на 06.12.2026)</h2>
+            <span class="tag tag-teal">Честный аудит покрытия</span>
+          </div>
+          <div class="chart-box" id="chartCoverage"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: CANDIDATES ==================== -->
+      <section class="view-pane" id="view-candidates">
+        <div class="panel">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Полный реестр проверенных персон ЦАМО (ОБД «Мемориал» + Poisk.re)</h2>
+              <p style="margin:4px 0 0; color:var(--color-ink-2); font-size:13.5px;">Кликните на любую строку, чтобы раскрыть полное досье, реквизиты фондов ЦАМО, оценку расхождений и прямые ссылки на карточки.</p>
+            </div>
+            <span class="tag tag-accent" id="candCountTag">Показано: 17 из 17</span>
+          </div>
+
+          <div class="filter-bar" id="candFilterBar" role="group" aria-label="Фильтр кандидатов">
+            <button type="button" class="chip is-active" data-tier="all">Все персоны (17)</button>
+            <button type="button" class="chip" data-tier="primary">Главный кандидат (1)</button>
+            <button type="button" class="chip" data-tier="verify">Выжили — проверить (5)</button>
+            <button type="button" class="chip" data-tier="relative">Родственные зацепки (4)</button>
+            <button type="button" class="chip" data-tier="excluded">Отсеяны — погибли в ВОВ (7)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="candTable">
+              <thead>
+                <tr>
+                  <th data-sort="score">Балл &#8597;</th>
+                  <th data-sort="fio">ФИО &#8597;</th>
+                  <th data-sort="dob">Дата рожд. &#8597;</th>
+                  <th data-sort="birth_place">Место рождения</th>
+                  <th data-sort="draft">Военкомат / призыв</th>
+                  <th data-sort="tier_label">Статус и 1985 г. &#8597;</th>
+                </tr>
+              </thead>
+              <tbody id="candTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="detail-box" id="candDetailBox"></div>
+        </div>
+
+        <!-- Original Scans Transcriptions -->
+        <div class="bento-eq">
+          <div class="scan-card">
+            <div class="kicker-row">
+              <span class="tag tag-brass">ПРОЧИТАН ПОДЛИННЫЙ СКАН ЦАМО (1947)</span>
+              <span class="tag tag-muted">ОБД ID 60784959</span>
+            </div>
+            <h3 class="card-h3">Донесение Горловского ГВК № 28939 от 21.04.1947 (стр. 11, строка 128)</h3>
+            <p style="font-size:13px; color:var(--color-ink-2); margin:8px 0 0;">
+              Послевоенный подворный опрос семей пропавших без вести по г. Горловке (ЦАМО Ф. 58, Оп. 977520, Д. 277). Фиксирует возможного старшего брата кандидата №1 (Якова Павловича Алексеева, 1910):
+            </p>
+            <div class="scan-mono">№ 128 | Алексеев Фёдор Павлович | рядовой | б/п | 1905 г.р.
+Место рождения: Сталинская обл., г. Горловка
+Призван: Горловским ГВК в июле 1941 г.
+Связь прекратилась: в октябре 1941 г. (пропал без вести XII-1943)
+Родственник: жена Алексеева Анна Григорьевна, проживает в г. Горловке</div>
+            <div class="links-row">
+              <a class="ext-link" href="https://obd-memorial.ru/html/info.htm?id=60784959" target="_blank" rel="noopener noreferrer">Открыть карточку и скан 1947 г. в ОБД</a>
+            </div>
+          </div>
+
+          <div class="scan-card">
+            <div class="kicker-row">
+              <span class="tag tag-brass">ПРОЧИТАН ПОДЛИННЫЙ СКАН ЦАМО (1951)</span>
+              <span class="tag tag-muted">ОБД ID 72826736</span>
+            </div>
+            <h3 class="card-h3">Донесение Обоянского РВК Курской обл. № 30653 от 25.04.1951 (стр. 2, строка 1)</h3>
+            <p style="font-size:13px; color:var(--color-ink-2); margin:8px 0 0;">
+              Документальный двойник маршрута «Курская область &rarr; Донбасс» (ЦАМО Ф. 58, Оп. 977524, Д. 119). Исключён как искомый (пропал в войну), но показывает очаг фамилии в с. Быканово:
+            </p>
+            <div class="scan-mono">№ 1 | Алексеев Яков Павлович | солдат, рядовой | б/п | 1922 г.р.
+Уроженец: Курская обл., Обоянский р-н, с. Быканово
+Призван: Артёмовским РВК Сталинской обл. 28 июня 1941 г. (в 5-м зап — г. Шахты)
+Судьба: считать пропавшим б/в в декабре 1942 г. (отметка X.43)
+Отец: Алексеев Павел Степанович, Курская обл., Обоянский р-н, с. Быканово</div>
+            <div class="links-row">
+              <a class="ext-link" href="https://obd-memorial.ru/html/info.htm?id=72826736" target="_blank" rel="noopener noreferrer">Открыть карточку и скан 1951 г. в ОБД</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: GORLOVKA & FAMILY ==================== -->
+      <section class="view-pane" id="view-gorlovka">
+        <div class="panel">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Критическая разгадка топонимики Горловки: «5-й квартал» vs «ул. Герцена»</h2>
+              <p style="margin:4px 0 0; color:var(--color-ink-2); font-size:13.5px;">Это два разных района Горловки в 5–6 км друг от друга — знание этого сэкономит месяцы переписки с ЗАГСами.</p>
+            </div>
+            <span class="tag tag-accent">Проверять 2 отдела ЗАГС</span>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-col">
+              <span class="tag tag-teal">УЛИЦА ГЕРЦЕНА</span>
+              <h3 class="card-h3" style="margin:10px 0 8px;">Центрально-Городской район (ЦГР)</h3>
+              <dl class="spec-dl">
+                <dt>Координаты</dt><dd>48&deg;18&prime;09&Prime; N, 38&deg;00&prime;32&Prime; E (индексы 284601, 284626)</dd>
+                <dt>Эпоха застройки</dt><dd>1950–1970-е гг., капитальные 4–5-этажные дома (д. 1–37+)</dd>
+                <dt>Разгадка «пятёрки»</dt><dd><strong>На ул. Герцена, д. 9 находится ЖЭУ № 5!</strong> В семейной памяти «ЖЭУ № 5 / участок № 5» (либо соседние номерные кварталы ЦГР) легко слились в «5-й квартал».</dd>
+                <dt>Найденный след</dt><dd>На <strong>ул. Герцена, д. 33, кв. 41</strong> в базах 2014 г. зафиксирован Алексеев Анатолий Николаевич (1977 г.р.).</dd>
+                <dt>Отдел ЗАГС</dt><dd>Горловский городской / ЦГР ЗАГС (пр. Победы, 94)</dd>
+                <dt>Ближайшее кладбище</dt><dd>Центральные кладбища № 1–3 (ул. Интернациональная)</dd>
+              </dl>
+            </div>
+            <div class="compare-col">
+              <span class="tag tag-brass">Ж/М «5-Й КВАРТАЛ» (СОЛНЕЧНЫЙ)</span>
+              <h3 class="card-h3" style="margin:10px 0 8px;">Калининский район (восток города)</h3>
+              <dl class="spec-dl">
+                <dt>Координаты</dt><dd>~48&deg;19&prime; N, 38&deg;05&prime; E (проектный 405-й квартал)</dd>
+                <dt>Эпоха застройки</dt><dd>1970–1980-е гг., типовые 5- и 9-этажные панельные дома</dd>
+                <dt>Улицы массива</dt><dd>Магистральная, Бессонова, Богуна, Гречнева, Рогозина, Кузьменко, Пересыпкина, Шепелева. <strong>Улицы Герцена здесь нет!</strong></dd>
+                <dt>Вторая гипотеза</dt><dd>Семья могла переехать в 1970-е гг. с ул. Герцена в новостройки 5-го квартала (либо там получил квартиру сын Евгений).</dd>
+                <dt>Отдел ЗАГС</dt><dd>Калининский отдел ЗАГС (ул. Горловской Дивизии, 30/32)</dd>
+                <dt>Ближайшее кладбище</dt><dd>Кладбище пос. Кондратьевка (ул. Утина)</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="card-head">
+            <h2 class="card-h2">Адресные и семейные зацепки по фамилии Алексеев в Горловке</h2>
+            <span class="tag tag-slate">Открытые реестры РФ и веб</span>
+          </div>
+          <div class="stories-grid" id="gorlovkaLeadsGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="card-head">
+            <h2 class="card-h2">Шахта «Комсомолец» (трест «Артемуголь») и эвакуация в октябре 1941 года</h2>
+            <span class="tag tag-brass">Никитовский р-н, ул. Куйбышева, 1</span>
+          </div>
+          <div class="bento-eq">
+            <div>
+              <p style="margin-top:0;"><strong>Довоенный период (1930–1941):</strong> выросла из Фурсовского рудника (1868) и шахты «Мария»; переименована в «Комсомолец» в 1930 г. В 1927–1938 гг. шла масштабная реконструкция и оргнабор рабочих из Центрально-Чернозёмной / Курской области.</p>
+              <p><strong>Октябрь 1941 г. — эвакуация в Кузбасс:</strong> при приближении фронта трест «Артемуголь» и часть специалистов/горняков были эвакуированы в <strong>г. Прокопьевск Кемеровской области</strong> (иные эшелоны — в Киселёвск, Караганду и на Урал). Шахтные стволы были затоплены; в оккупации (29.10.1941 – 04.09.1943) на шахте действовало подполье (44 казнённых гестапо).</p>
+            </div>
+            <div>
+              <p style="margin-top:0;"><strong>Где хранятся личные дела работников:</strong> с <strong>01.01.2018</strong> кадровые архивы ликвидированных шахт ГП «Артемуголь» (личные карточки Т-2, приказы, лицевые счета) переданы в <strong>Архивное управление администрации г. Горловки</strong> (ул. Рудакова, 33).</p>
+              <p><strong>Родственная зацепка с той же шахты:</strong> в Книге Памяти горловчан и ОБД найден <strong>Алексеев Василий Дмитриевич (1903/1914)</strong> — с двойной записью «шахта Комсомолец» и «Курская обл.». Важно проверить с отцом, не было ли у деда брата Василия или Фёдора!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: KURSK & ZAGS ==================== -->
+      <section class="view-pane" id="view-kursk">
+        <div class="panel">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Ловушка границ: что означала «Курская область» в 1895–1954 гг.</h2>
+              <p style="margin:4px 0 0; color:var(--color-ink-2); font-size:13.5px;">4 из 5 главных уездов-доноров, откуда крестьяне ехали на шахты Горловки, с 1954 года находятся в Белгородской области (архив ГАБО).</p>
+            </div>
+            <span class="tag tag-accent">Ключ к поиску рождения</span>
+          </div>
+          <div class="chart-box" id="chartKurskSplit"></div>
+        </div>
+
+        <div class="bento-eq">
+          <div class="panel">
+            <span class="tag tag-teal">КУРСКИЙ АРХИВ (ГАКО)</span>
+            <h3 class="card-h3" style="margin:10px 0 10px;">ОКУ «Государственный архив Курской области»</h3>
+            <dl class="spec-dl">
+              <dt>Адрес и контакты</dt><dd>305000, г. Курск, ул. Ленина, 57 | 8 (4712) 51-49-85, 52-05-58 | gosarhiv-kursk@yandex.ru</dd>
+              <dt>Метрики 1895–1922</dt><dd><strong>Фонд 217</strong> «Церкви Курской губернии» (особенно оп. 1 и оп. 3 за 1860–1922 гг.). <em>Важно: Ф. 20 (Консистория) не содержит основной массы приходских метрик!</em></dd>
+              <dt>ЗАГС 1918–1925</dt><dd><strong>Фонд Р-2795</strong> (&gt;1300 дел переданы в ГАКО 07.12.2022 по правилу 100 лет — открытый доступ без подтверждения родства).</dd>
+              <dt>Сохранность</dt><dd>Фрагментарная из-за оккупации 1941–1943 гг.; лучше сохранились Курский, Обоянский, Фатежский, Тимский, Суджанский и Льговский уезды.</dd>
+              <dt>Онлайн-доступ</dt><dd>Работает <strong>ЕАИС КО</strong> (<a href="https://kga.rkursk.ru/" target="_blank" rel="noopener noreferrer">kga.rkursk.ru</a>, вход по Госуслугам, просмотр платный). Яндекс.Архив фонды ГАКО не содержит.</dd>
+            </dl>
+          </div>
+
+          <div class="panel">
+            <span class="tag tag-brass">БЕЛГОРОДСКИЙ АРХИВ (ГАБО)</span>
+            <h3 class="card-h3" style="margin:10px 0 10px;">ОГКУ «Государственный архив Белгородской области»</h3>
+            <dl class="spec-dl">
+              <dt>Адрес и контакты</dt><dd>308024, г. Белгород, ул. Мокроусова, 14 | +7 (4722) 54-90-94, 54-90-58 | gabo@belgov.ru</dd>
+              <dt>Метрики уездов</dt><dd><strong>Ф. 135</strong> (Белгородский), <strong>Ф. 136</strong> (Грайворонский), <strong>Ф. 137</strong> (Корочанский), <strong>Ф. 138</strong> (Новооскольский), <strong>Ф. 139</strong> (Старооскольский), <strong>Ф. 169</strong> (Обоянский).</dd>
+              <dt>ЗАГС 1919–1925</dt><dd><strong>Фонд Р-1717</strong> (описи 1, 2, 3 — книги отделов ЗАГС и ВИКов).</dd>
+              <dt>Почему это важно</dt><dd>4 из 5 главных шахтёрских уездов-доноров (Белгородский, Новооскольский, Корочанский, Грайворонский) отошли в 1954 г. именно сюда!</dd>
+              <dt>Онлайн-доступ</dt><dd>Массового интернет-доступа к сканам нет (АИС работает локально в читальном зале Белгорода); справочники на <a href="https://belarchive.ru/" target="_blank" rel="noopener noreferrer">belarchive.ru</a>.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="card-head">
+            <h2 class="card-h2">Смежные правопреемники и ЗАГСы после 1926 года</h2>
+            <span class="tag tag-muted">Регламент 100 лет (Приказ № 233/181)</span>
+          </div>
+          <p style="margin:0 0 8px;"><strong>Если год рождения окажется 1926 или позже:</strong> актовая запись уже оцифрована в общероссийском <strong>ЕГР ЗАГС</strong> — запрашивается в любом ЗАГСе РФ как <em>«Справка о рождении формы № 25 с указанием иных сведений»</em> при подтверждении цепочки родства (ст. 9 ФЗ № 143-ФЗ).</p>
+          <p style="margin:0;"><strong>Другие регионы бывшей Курской области/губернии:</strong> <strong>ГАСО (Сумы, Украина)</strong> — бывший Путивльский уезд (часть метрик есть на FamilySearch); <strong>ГАОО (Орёл)</strong> — 25 северных районов, выделенных в 1937 г.; <strong>ГАЛО (Липецк)</strong> — Больше-Полянский, Воловский, Тербунский районы (выделены в 1954 г.).</p>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: SIMILAR STORIES ==================== -->
+      <section class="view-pane" id="view-stories">
+        <div class="panel">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">8 документально подтверждённых «похожих историй» курян-горловчан</h2>
+              <p style="margin:4px 0 0; color:var(--color-ink-2); font-size:13.5px;">Реальные судьбы фронтовиков из Курской области и шахты «Комсомолец», объясняющие все типовые развилки биографии Якова Алексеева. В Книге Памяти Горловки зафиксировано <strong>642 упоминания Курской области</strong>.</p>
+            </div>
+            <span class="tag tag-teal">Верифицированные кейсы</span>
+          </div>
+          <div class="stories-grid" id="storiesGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: ROADMAP & TEMPLATES ==================== -->
+      <section class="view-pane" id="view-roadmap">
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-h2">Пошаговый план «За 4 шага до 100% находки» и готовые шаблоны запросов</h2>
+              <p style="margin:4px 0 0; color:var(--color-ink-2); font-size:13.5px;">Отмечайте выполненные шаги — прогресс сохраняется в браузере. Каждый шаблон копируется в буфер обмена одной кнопкой.</p>
+            </div>
+            <span class="tag tag-ok" id="roadmapProgressTag">Выполнено: 0 из 4</span>
+          </div>
+        </div>
+        <div id="roadmapList"></div>
+      </section>
+
+      <!-- ==================== VIEW 7: SOURCES ==================== -->
+      <section class="view-pane" id="view-sources">
+        <div class="panel">
+          <div class="card-head">
+            <h2 class="card-h2">Реестр проверенных первоисточников и архивных порталов</h2>
+            <span class="tag tag-muted">18 прямых ссылок</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:600px;">
+              <thead>
+                <tr>
+                  <th>Категория</th>
+                  <th>Первоисточник / Документ</th>
+                  <th>Ссылка</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DOSSIER = {"meta": {"title": "Архивно-генеалогическое досье: Яков Алексеев", "subtitle": "Сводное исследование по военкоматам ЦАМО, наградам и ранениям ВОВ, г. Горловке (шахта «Комсомолец», 5-й квартал / ул. Герцена), рождению в Курской области и ЗАГСам", "generated_at": "2026-12-06 19:36", "target_clues": [{"label": "ФИО", "value": "Алексеев Яков (отчество неизвестно)"}, {"label": "Место рождения", "value": "Курская область (в границах 1934–1954 гг. — 4–5 совр. областей)"}, {"label": "Работа до ВОВ", "value": "Шахта «Комсомолец» (г. Горловка, трест «Артемуголь»)"}, {"label": "Участие в ВОВ", "value": "Участник ВОВ, имел боевые награды и ранения"}, {"label": "Семья", "value": "Сын Евгений (Алексеев Евгений Яковлевич)"}, {"label": "Адрес проживания", "value": "г. Горловка, «5-й квартал, ул. Герцена»"}, {"label": "Год смерти", "value": "Похоронен в Горловке ~1981 или 1982 гг. (до Указа 1985 г.)"}]}, "kpis": [{"id": "kpi-sources", "label": "Проверено баз и разделов", "value": "24+", "sub": "ОБД (17 категорий ЦАМО), Poisk.re, OpenList, Книга Памяти, GWAR, ЗАГС/ГАКО/ГАБО", "trend": "100% открытые источники"}, {"id": "kpi-cards", "label": "Проверено карточек и записей", "value": "299+", "sub": "36 мультиполевых выборок ОБД, 90 полных карточек, 146 карточек Poisk.re, 63 OpenList", "trend": "0 выдуманных фактов"}, {"id": "kpi-candidates", "label": "Выявлено персон в ЦАМО", "value": "17", "sub": "1 главный кандидат (Горловка), 5 выживших для сверки, 4 родственные зацепки, 7 отсеяны", "trend": "Плюс 2 адресных следа в Горловке"}, {"id": "kpi-stories", "label": "Похожие судьбы и миграция", "value": "8 / 642", "sub": "8 кейсов курян-шахтёров Горловки; 642 упоминания Курской обл. в Книге Памяти Горловки", "trend": "4 из 5 уездов-доноров → Белгород"}, {"id": "kpi-key", "label": "Главный офлайн-ключ", "value": "ЕГР ЗАГС", "sub": "ЗАГСы Горловки подключены к ЕГР ЗАГС РФ с февраля 2025 г. — запрос из любого города РФ", "trend": "Даст отчество и село за 1 шаг"}], "candidates": [{"id": "C01", "tier": "primary", "tier_label": "Главный кандидат №1", "score": 82, "fio": "Алексеев Яков Павлович", "dob": "06.11.1910", "birth_place": "УССР, Сталинская обл., г. Горловка (по УПК)", "draft": "07.1940 / 06.09.1940 — Горловский ГВК, г. Горловка", "rank_unit": "Политрук / лейтенант инт. сл.; 50 сп 52 сд → 17 вдбр 8 вдк → 100 гв. сп 35 гв. сд 62 А (Сталинград); лагерь военнопленных № 347 МВД", "awards": "Медаль «За боевые заслуги» (Ф. 33 Оп. 744808 Д. 1285; 106 — опись награждений военкоматами за ранения!); Медаль «За победу над Германией»", "wounds": "Два ранения/боевых эпизода в наградном списке: 06.08.1941 и 26.08.1942 (Сталинград, 35 гв. сд)", "outcome": "Выжил, уволен в запас 07.01.1950", "jubilee_1985": "НЕТ в картотеке 1985 г. (совпадает со смертью в 1981–1982 гг.!)", "match_flags": {"fio": 1, "gorlovka": 1, "kursk": 0, "awards": 1, "wounds": 1, "survived": 1, "no_1985": 1}, "discrepancy": "В УПК офицера местом рождения записана Горловка, а не Курская область (возможен переезд семьи в детстве либо запись по месту жительства). Призыв в июле/сентябре 1940 г. не противоречит довоенной работе на шахте «Комсомолец» в 1928–1940 гг. (к 1940 г. ему было 30 лет).", "archive_ref": "ЦАМО УПК Шкаф 4 Ящик 33; Ф. 33 Оп. 744808 Д. 1285; 106; Картотека политработников", "links": [{"label": "Poisk.re Награда 80515608", "url": "https://poisk.re/awards/80515608"}, {"label": "Poisk.re УПК 3098310", "url": "https://poisk.re/person/officers/3098310"}, {"label": "ОБД Карточка 70003098310", "url": "https://obd-memorial.ru/html/info.htm?id=70003098310"}, {"label": "Poisk.re Политрук 171174", "url": "https://poisk.re/person/political/171174"}]}, {"id": "C02", "tier": "verify", "tier_label": "Выжил — проверить", "score": 66, "fio": "Алексеев Яков Федосеевич (Фёдорович)", "dob": "15.08.1914", "birth_place": "Курская обл., Обоянский р-н, с. Быканово", "draft": "11.1936 и 05.07.1941 — Москворецкий / Кировский РВК, г. Москва", "rank_unit": "Гв. ст. лейтенант / капитан; 8 истр. б-н, 5 гв. мсп 3 гв. мсд, 274 гв. сп 90 гв. сд (6 гв. А, 1 ПрибФ)", "awards": "4 боевые награды (в т.ч. Орден Отечественной войны; награды 33146769, 23930764, 23671206, 46658611)", "wounds": "Ранен 14.11.1942 — Госпиталь: Да (ОБД 80003156504, Ф. 6063 Оп. 11344с Д. 1)", "outcome": "Выжил, уволен в запас 23.03.1948", "jubilee_1985": "НЕТ в картотеке 1985 г.", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 1, "wounds": 1, "survived": 1, "no_1985": 1}, "discrepancy": "Призывался из Москвы (1936 и 1941), что расходится с довоенной работой в Горловке. Однако подтверждает мощный очаг Яковов Алексеевых именно в с. Быканово Обоянского р-на (откуда уезжали на Донбасс).", "archive_ref": "ЦАМО УПК Шкаф 4 Ящик 33; Ф. 6063 Оп. 11344с Д. 1", "links": [{"label": "ОБД УПК 70003098326", "url": "https://obd-memorial.ru/html/info.htm?id=70003098326"}, {"label": "ОБД Госпиталь 80003156504", "url": "https://obd-memorial.ru/html/info.htm?id=80003156504"}, {"label": "Poisk.re Награда 33146769", "url": "https://poisk.re/awards/33146769"}, {"label": "Poisk.re Награда 23671206", "url": "https://poisk.re/awards/23671206"}]}, {"id": "C03", "tier": "verify", "tier_label": "Выжил — проверить", "score": 58, "fio": "Алексеев Яков Алек.", "dob": "__.__.1909", "birth_place": "н/д (не заполнено в карточке ВПП)", "draft": "Андреевский РВК, УССР, Сталинская обл., Андреевский р-н", "rank_unit": "Рядовой; прошёл СПП Московского ГВК (дата убытия 21.05.1943)", "awards": "н/д (требуется проверка после установления полного отчества)", "wounds": "н/д (возможное прохождение СПП после госпиталя в 1943 г.)", "outcome": "Нет донесения о гибели — направлен на фронт 21.05.1943", "jubilee_1985": "Не проверяется без полного отчества", "match_flags": {"fio": 1, "gorlovka": 1, "kursk": 0, "awards": 0, "wounds": 0, "survived": 1, "no_1985": 0}, "discrepancy": "Призван из Сталинской области (Андреевский РВК), отчество сокращено до «Алек.» (Алексеевич / Александрович), место рождения в ВПП не указано — потенциальный кандидат из Курской обл.", "archive_ref": "ЦАМО СПП Московского ГВК (ОБД 18551847)", "links": [{"label": "ОБД Карточка ВПП 18551847", "url": "https://obd-memorial.ru/html/info.htm?id=18551847"}]}, {"id": "C04", "tier": "verify", "tier_label": "Выжил — проверить", "score": 54, "fio": "Алексеев Яков Фёдорович", "dob": "__.__.1893", "birth_place": "Курская обл., Больше-Троицкий р-н (ныне Белгородская обл.)", "draft": "Больше-Троицкий РВК, Курская обл., Больше-Троицкий р-н", "rank_unit": "Рядовой; 1844 иптап 30 оиптабр РГК, 2-й Украинский фронт", "awards": "Медаль «За боевые заслуги» (ЦАМО Ф. 33 Оп. 690155 Д. 4267)", "wounds": "н/д", "outcome": "Выжил в ВОВ (в 1981–1982 гг. было бы 88–89 лет)", "jubilee_1985": "Не найден среди 1893 г.р. в 1985 г.", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 1, "wounds": 0, "survived": 1, "no_1985": 1}, "discrepancy": "Старший возраст (1893 г.р.), призыв из Курской (ныне Белгородской) области — возможен сценарий Окорокова (возврат на родину и призыв там), либо старший тёзка.", "archive_ref": "ЦАМО Ф. 33 Оп. 690155 Д. 4267", "links": [{"label": "Poisk.re Награда 34948176", "url": "https://poisk.re/awards/34948176"}]}, {"id": "C05", "tier": "verify", "tier_label": "Выжил — проверить", "score": 52, "fio": "Алексеев Яков Петрович", "dob": "27.04.1914", "birth_place": "УССР, Сталинская обл., г. Мариуполь", "draft": "11.1941 (Сталинская обл.)", "rank_unit": "Капитан; 464 сп 78 сд, 2-й Украинский фронт", "awards": "Требует проверки по УПК", "wounds": "н/д", "outcome": "Выжил, уволен в запас 11.09.1945", "jubilee_1985": "НЕТ в картотеке 1985 г. (среди Яковов Петровичей в 1985 г. лишь 1913, 1919, 1923 гг.р.)", "match_flags": {"fio": 1, "gorlovka": 1, "kursk": 0, "awards": 0, "wounds": 0, "survived": 1, "no_1985": 1}, "discrepancy": "Сталинская область, но г. Мариуполь (не Горловка и не Курская обл.).", "archive_ref": "ЦАМО УПК Шкаф 4 Ящик 33", "links": [{"label": "ОБД УПК 70003098316", "url": "https://obd-memorial.ru/html/info.htm?id=70003098316"}]}, {"id": "C06", "tier": "verify", "tier_label": "Выжил — проверить", "score": 44, "fio": "Алексеев Я. Т.", "dob": "__.__.1919", "birth_place": "н/д", "draft": "Сталинский РВК (область в карточке ВПП не расшифрована)", "rank_unit": "Рядовой; СПП Московского ГВК", "awards": "н/д", "wounds": "н/д", "outcome": "Нет донесения о гибели (прошёл СПП)", "jubilee_1985": "н/д", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 0, "awards": 0, "wounds": 0, "survived": 1, "no_1985": 0}, "discrepancy": "Инициалы «Я. Т.» (возможно Яков Тимофеевич / Трофимович / Тарасович); «Сталинский РВК» мог быть в Москве, Уфе, Молотове или Сталино.", "archive_ref": "ЦАМО СПП Московского ГВК Оп. 179521 Д. 25", "links": [{"label": "ОБД Карточка ВПП 19646489", "url": "https://obd-memorial.ru/html/info.htm?id=19646489"}]}, {"id": "R01", "tier": "relative", "tier_label": "Родственная зацепка (Горловка)", "score": 78, "fio": "Алексеев Василий Дмитриевич", "dob": "1903 / 1914", "birth_place": "Двойная запись: «Сталинская обл., Горловский р-н, шахта Комсомолец» И «Курская обл., г. Мценск»", "draft": "Горловский ГВК, УССР, Сталинская обл., г. Горловка", "rank_unit": "Гв. рядовой, 79 гв. сд / 216 гв. сп 279 див. (3 УкрФ)", "awards": "н/д", "wounds": "Попал в плен 30.11.1943 (освобождён — карточка 3624067); в донесении 79 гв. сд — пропал б/в 30.11.1943", "outcome": "Освобождён из плена (или две родственные записи на 30.11.1943)", "jubilee_1985": "н/д", "match_flags": {"fio": 0, "gorlovka": 1, "kursk": 1, "awards": 0, "wounds": 0, "survived": 1, "no_1985": 0}, "discrepancy": "ИМЯ Василий (не Яков), НО прямое попадание «Алексеев + шахта Комсомолец + Горловский ГВК + Курская обл.»! Возможный брат/родственник Якова -> гипотеза отчества «Яков Дмитриевич».", "archive_ref": "ЦАМО Ф. 58 Оп. 18001 Д. 1228; Оп. 18002 Д. 276 и Д. 328; Книга Памяти Горловки", "links": [{"label": "ОБД 6950811 (шахта Комсомолец)", "url": "https://obd-memorial.ru/html/info.htm?id=6950811"}, {"label": "ОБД 3624067 (Курская обл.)", "url": "https://obd-memorial.ru/html/info.htm?id=3624067"}]}, {"id": "R02", "tier": "relative", "tier_label": "Родственная зацепка (Горловка)", "score": 74, "fio": "Алексеев Фёдор Павлович", "dob": "__.__.1905", "birth_place": "УССР, Сталинская обл., г. Горловка", "draft": "07.1941 — Горловский ГВК, г. Горловка", "rank_unit": "Красноармеец (связь прекратилась в октябре 1941 г.)", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести __.12.1943 (по подворному опросу Горловского ГВК 21.04.1947)", "jubilee_1985": "Погиб/пропал б/в", "match_flags": {"fio": 0, "gorlovka": 1, "kursk": 0, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Возможный старший брат кандидата №1 Якова Павловича Алексеева (1910, г. Горловка)! На подлинном скане донесения № 28939 от 21.04.1947 указана жена — Алексеева Анна Григорьевна (г. Горловка).", "archive_ref": "ЦАМО Ф. 58 Оп. 977520 Д. 277 (Донесение Горловского ГВК № 28939 от 21.04.1947, стр. 11, п. 128)", "links": [{"label": "ОБД 60784959 (со сканом 1947 г.)", "url": "https://obd-memorial.ru/html/info.htm?id=60784959"}]}, {"id": "R03", "tier": "relative", "tier_label": "Родственная зацепка (Горловка)", "score": 68, "fio": "Алексеев Андрей Иосифович", "dob": "__.__.1906", "birth_place": "Курская обл., Пристенский р-н, х. Ржавчик", "draft": "1941 — Горловский ГВК, Сталинская обл., г. Горловка", "rank_unit": "Красноармеец", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести __.11.1943", "jubilee_1985": "Погиб/пропал б/в", "match_flags": {"fio": 0, "gorlovka": 1, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Ещё один прямой курянин с фамилией Алексеев, переехавший до войны в Горловку! Пристенский район граничит с Обоянским. Возможный брат -> гипотеза отчества «Яков Иосифович».", "archive_ref": "ЦАМО Ф. 58 Оп. 18004 Д. 531", "links": [{"label": "ОБД 58449983", "url": "https://obd-memorial.ru/html/info.htm?id=58449983"}]}, {"id": "R04", "tier": "relative", "tier_label": "Родственная зацепка (Курск/ПМВ)", "score": 48, "fio": "Алексеев Яков Васильевич (ПМВ 1914)", "dob": "~1885–1893", "birth_place": "Курская губ., Ольшанская вол., с. Ольшанка", "draft": "Российская императорская армия (Первая мировая война)", "rank_unit": "Старший унтер-офицер", "awards": "н/д", "wounds": "Ранен 22.11.1914", "outcome": "Старше целевого возраста (к 1981 г. было бы ~88–96 лет)", "jubilee_1985": "н/д", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 1, "survived": 0, "no_1985": 0}, "discrepancy": "Полный тёзка из Курской губернии эпохи ПМВ (книга Ю. Донченко / old-kursk.ru) — вероятнее дядя/однофамилец, указывает на с. Ольшанка (Обоянский / Льговский уезд).", "archive_ref": "Ю. Донченко «Памятная книга воинов Курской губ. 1914–1918»", "links": [{"label": "Old-Kursk.ru", "url": "https://old-kursk.ru/"}]}, {"id": "E01", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 38, "fio": "Алексеев Яков Павлович (1921/1922)", "dob": "1921 / 1922", "birth_place": "Курская обл., Обоянский р-н, с. Быканово (отец Павел Степанович)", "draft": "28.06.1941 — Артёмовский РВК Сталинской обл. (в 5 зап: г. Шахты Ростовской обл.)", "rank_unit": "Красноармеец, 5-й запасной арт. полк (выбыл на фронт 07.06.1942)", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести 12.1942 / 10.1943 (подлинный скан Обоянского РВК № 30653 от 25.04.1951)", "jubilee_1985": "Пропал без вести", "match_flags": {"fio": 1, "gorlovka": 1, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "ИСКЛЮЧЁН т.к. пропал без вести в войну (отец в 1951 г. подтвердил потерю связи), НО это идеальный документальный двойник миграции «с. Быканово Курской обл. → Сталинская обл.»!", "archive_ref": "ЦАМО Ф. 10510 Оп. 2 Д. 42, 73; Ф. 58 Оп. 977524 Д. 119 (скан 25.04.1951)", "links": [{"label": "ОБД 72826736 (скан 1951)", "url": "https://obd-memorial.ru/html/info.htm?id=72826736"}, {"label": "ОБД 80018514568 (5 зап)", "url": "https://obd-memorial.ru/html/info.htm?id=80018514568"}]}, {"id": "E02", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 25, "fio": "Алексеев Яков Михайлович", "dob": "__.__.1903", "birth_place": "Курская обл., Пристенский р-н", "draft": "Пристенский РВК, Курская обл.", "rank_unit": "Красноармеец", "awards": "н/д", "wounds": "н/д", "outcome": "Убит 25.03.1942 (Смоленская обл., Велижский р-н, д. Нижние Секачи)", "jubilee_1985": "Погиб в 1942", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Документально подтверждена гибель 25.03.1942.", "archive_ref": "ЦАМО Ф. 58 Оп. 818883 Д. 538", "links": [{"label": "ОБД 50511459", "url": "https://obd-memorial.ru/html/info.htm?id=50511459"}]}, {"id": "E03", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 25, "fio": "Алексеев Яков Петрович (1921)", "dob": "__.__.1921", "birth_place": "Курская обл., г. Обоянь, Бакинский с/с", "draft": "Артёмовский РВК (указана Курская обл., вероятно Сталинская)", "rank_unit": "Гв. рядовой, 4 гв. сд", "awards": "н/д", "wounds": "н/д", "outcome": "Убит 17.03.1944 (Николаевская обл., с. Новая Одесса)", "jubilee_1985": "Погиб в 1944", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Документально подтверждена гибель 17.03.1944.", "archive_ref": "ЦАМО Ф. 58 Оп. 18002 Д. 240", "links": [{"label": "ОБД 56263871", "url": "https://obd-memorial.ru/html/info.htm?id=56263871"}]}, {"id": "E04", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 22, "fio": "Алексеев Яков Алексеевич (1915)", "dob": "__.__.1915", "birth_place": "Курская обл., Дмитриевский р-н, с. Пальцево (Байцево)", "draft": "Дмитриевский РВК, Курская обл. / Кировский ВПП", "rank_unit": "Рядовой, 57 гв. сд", "awards": "н/д", "wounds": "н/д", "outcome": "Убит 07.04.1944 (Одесская обл., Беляевский р-н, х. Каменоломня)", "jubilee_1985": "Погиб в 1944", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Документально подтверждена гибель 07.04.1944.", "archive_ref": "ЦАМО Ф. 58 Оп. 18002 Д. 258; Кировский ВПП Оп. 172205 Д. 43430", "links": [{"label": "ОБД 56315412", "url": "https://obd-memorial.ru/html/info.htm?id=56315412"}, {"label": "ОБД ВПП 83310313", "url": "https://obd-memorial.ru/html/info.htm?id=83310313"}]}, {"id": "E05", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 20, "fio": "Алексеев Яков Васильевич (1906)", "dob": "__.__.1906", "birth_place": "Курская обл., Золотухинский р-н, Ануфриевский с/с", "draft": "1941 — Золотухинский РВК, Курская обл.", "rank_unit": "Красноармеец", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести __.05.1943", "jubilee_1985": "Пропал без вести", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Пропал без вести в мае 1943 г.", "archive_ref": "ЦАМО Ф. 58 Оп. 18004 Д. 296", "links": [{"label": "ОБД 57262297", "url": "https://obd-memorial.ru/html/info.htm?id=57262297"}]}, {"id": "E06", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 20, "fio": "Алексеев Яков Петрович (1907)", "dob": "__.__.1907", "birth_place": "Курская обл., Больше-Троицкий р-н, Верхне-Березовский с/с", "draft": "Больше-Троицкий РВК, Курская обл.", "rank_unit": "Красноармеец", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести __.06.1943", "jubilee_1985": "Пропал без вести", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Пропал без вести в июне 1943 г.", "archive_ref": "ЦАМО Ф. 58 Оп. 18004", "links": [{"label": "ОБД 58785005", "url": "https://obd-memorial.ru/html/info.htm?id=58785005"}]}, {"id": "E07", "tier": "excluded", "tier_label": "Отсеян (погиб/п.б.в. в ВОВ)", "score": 20, "fio": "Алексеев Яков Степанович (1900)", "dob": "__.__.1900", "birth_place": "Курская обл., Прохоровский р-н, с. Береговое (д. Ксел)", "draft": "Прохоровский РВК, Курская обл.", "rank_unit": "Красноармеец", "awards": "н/д", "wounds": "н/д", "outcome": "Пропал без вести 19.11.1941 / __.02.1942", "jubilee_1985": "Пропал без вести", "match_flags": {"fio": 1, "gorlovka": 0, "kursk": 1, "awards": 0, "wounds": 0, "survived": 0, "no_1985": 1}, "discrepancy": "Пропал без вести в конце 1941 — начале 1942 г.", "archive_ref": "ЦАМО Ф. 58", "links": [{"label": "ОБД 60116405", "url": "https://obd-memorial.ru/html/info.htm?id=60116405"}, {"label": "ОБД 80003707020", "url": "https://obd-memorial.ru/html/info.htm?id=80003707020"}]}], "why_not_found": [{"num": "01", "title": "Смерть в 1981–1982 гг. отсекла юбилейную картотеку 1985 года", "detail": "Крупнейший онлайн-массив выживших фронтовиков на «Подвиге народа» / «Памяти народа» — это массовое награждение Орденом Отечественной войны к 40-летию Победы (Указ от 11.03.1985, дата карточек 06.04.1985). Ветераны, умершие в 1981–1982 гг., в неё не попали — зато отсутствие в базе 1985 г. стало мощным фильтром проверки!"}, {"num": "02", "title": "Неизвестное отчество и 30-летний разброс года рождения", "detail": "Фамилия «Алексеев» входит в число самых массовых в СССР и Курской губернии. В базах ЦАМО числятся тысячи Яковов Алексеевых; без отчества и точного года рождения невозможно автоматически связать карточку ранения ВММ, наградной лист и гражданский адрес."}, {"num": "03", "title": "Шахтёрская бронь 1941 г. и эвакуация «Артемугля» в Кузбасс", "detail": "В 1941 г. кадровые горняки шахты «Комсомолец» имели бронь, а в октябре 1941 г. трест «Артемуголь» эвакуировался в г. Прокопьевск (Кузбасс) и другие угольные бассейны. Призыв мог пройти в Прокопьевске, Кемерове, Караганде, на родине в Курской области или после освобождения Горловки в сентябре 1943 г."}, {"num": "04", "title": "Утрата довоенного учёта Горловского ГВК и архивное раздвоение", "detail": "При отступлении в октябре 1941 г. часть архивов Горловского ГВК была утрачена. В боевых документах нередко писали либо только Курскую область, либо только Горловку — как у горняков с шахты «Комсомолец» Василия Алексеева и Терентия Золотухина, чьи дела раздвоились на две карточки."}, {"num": "05", "title": "Ловушка границ Курской области (1934–1954) и адресная путаница в Горловке", "detail": "Историческая «Курская область» включала 23 района современной Белгородской области (в т.ч. 4 из 5 главных уездов-доноров Донбасса!), 25 районов Орловской и 3 района Липецкой. А в Горловке ул. Герцена (ЦГР, где в д. 9 находится ЖЭУ № 5) и ж/м «5-й квартал» (Калининский р-н) — разные районы в 5–6 км друг от друга."}], "gorlovka_leads": [{"name": "Алексеев Анатолий Николаевич", "dob": "04.10.1977", "address": "г. Горловка, ул. Герцена, д. 33, кв. 41 (также Макеевка, ул. Данилова, 30, кв. 21)", "type": "Прямой адресный след на ул. Герцена", "assessment": "Единственное найденное в открытом вебе совпадение фамилии «Алексеев» именно по ул. Герцена в Горловке (советская 5-этажка в ЦГР). Отчество «Николаевич» — не сын Евгения, но может быть однофамильцем либо внуком Якова по линии другого сына / боковой ветви.", "source": "Открытые списки 2014 г. (myrotvorets.news, slideshare.net)"}, {"name": "ИП Алексеева Виктория Евгеньевна", "dob": "н/д", "address": "г. Горловка, ДНР (ИНН 931201167083, ОГРНИП 323930100741163)", "type": "Возможная внучка (дочь Евгения?)", "assessment": "Действующий ИП в Горловке (консультационные и информационные услуги, постановка на учёт РФ в 2023 г.). Совпадение фамилии, города и отчества «Евгеньевна» — стоит уточнить у семьи, знакомо ли имя Виктория.", "source": "Checko.ru (открытый реестр ИП РФ)"}, {"name": "Алексеев Евгений Яковлевич (сын)", "dob": "н/д", "address": "В открытых базах Горловки / Донецкой обл. / ДНР / Украины не найден", "type": "Сын — поиск по открытым реестрам", "assessment": "Проверены варианты на русском и украинском («Алексєєв Євген Якович»), VK/OK, sudact.ru, notariat.ru, ВГД. В РФ найдены 2 полных тёзки без подтверждённой связи с Горловкой: в Екатеринбурге (ЕГРЮЛ: ДНТ «Поселок Родник», ТСЖ «Чкаловское», ГСК «МЖК-4») и в Москве (кадровый документ на scribd.com).", "source": "checko.ru, e-ecolog.ru, gosdata.ru, scribd.com"}, {"name": "Алексеев Евгений Анатольевич", "dob": "17.07.1979", "address": "г. Горловка, Центрально-Городской район", "type": "Косвенный однофамилец (ЦГР)", "assessment": "Уроженец ЦГР Горловки (того же района, где находится ул. Герцена). Отчество не совпадает, вероятнее однофамилец.", "source": "Открытые списки (scribd.com)"}], "similar_stories": [{"fio": "Окороков Павел Константинович", "years": "1907 – 1979", "pattern": "Шахтёрская бронь в Горловке → возврат в Курскую обл. → призыв в 1943 → 2 ранения", "story": "В 1941 г. жил с семьёй в Горловке, работал на шахтах и имел бронь. Позже вернулся на родину в Медвенский р-н Курской обл., откуда был призван лишь в 1943 г. Прошёл Курскую битву, Варшаву, Берлин; дважды ранен (1944, 1945), 6 медалей (в т.ч. две «За отвагу»). Умер в 1979 г. — до юбилейной картотеки 1985 г.", "url": "https://www.moypolk.ru/soldier/okorokov-pavel-konstantinovich-1"}, {"fio": "Золотухин Терентий Иванович", "years": "1910 – 1944", "pattern": "Прямое архивное раздвоение «шахта Комсомолец» vs «Курская обл.»", "story": "В Книге Памяти Горловки (pg.pdf) один и тот же боец 1910 г.р. в соседних строках записан в одном документе ЦАМО с привязкой «Горловский р-н, шахта Комсомолец», а в другом — «Курская обл., Ливенский р-н, с. Вязовка». Наглядный пример, почему две географии не соединяются в одном поиске.", "url": "https://museum.bfvitiaz.ru/wp-content/uploads/2020/05/pg.pdf"}, {"fio": "Залуцкий Антон Иванович", "years": "1926 – 1971", "pattern": "Фронтовик с орденом и ранением → проходчик шахты «Комсомолец» → ранняя смерть", "story": "Гв. рядовой 357 гв. сп 114 гв. сд, ранен, награждён орденом Красной Звезды, брал Берлин. После войны работал проходчиком на шахте «Комсомолец» в Горловке. Умер в 1971 г. от профессионального шахтёрского антракоза-силикоза — задолго до 1985 г.", "url": "https://www.moypolk.ru/soldier/zaluckiy-anton-ivanovich"}, {"fio": "Скрипкин Семён Николаевич", "years": "1910 – 1966", "pattern": "Курянин на шахтах Горловки → тяжёлое ранение → ЭГ в тылу → возвращение", "story": "Уроженец с. Шептуховка Кореневского р-на Курской обл., до войны уехал в Горловку, призван оттуда. Снайпер и пулемётчик 141 сп 85 сд; тяжело ранен 17.07.1944, прошёл ПМП → ХППГ 769 → ЭГ 1709, комиссован ВВК в декабре 1944 г. и вернулся в угольную отрасль.", "url": "https://www.moypolk.ru/soldier/skripkin-semen-nikolaevich"}, {"fio": "Арцыбашев Алексей Васильевич", "years": "1907 – 1997", "pattern": "Курянин (Щигровский р-н) → награды и ранение в Берлине → забойщик в Горловке", "story": "Уроженец с. Ляженки Щигровского р-на Курской обл., прошёл войну в 798 сп и 988 сп 230 сд, тяжело ранен в Берлине 23.04.1945 (инвалид II гр., 2 «Отваги», Красная Звезда, ООВ I–II ст.). После войны работал забойщиком в Горловке (орден Ленина, знак «Шахтёрская слава»).", "url": "https://www.moypolk.ru/soldier/arcybashev-aleksey-vasilevich"}, {"fio": "Лукашов Илларион Егорович", "years": "1914 – 1942", "pattern": "Курянин (с. Песчанка) → мастер на шахте Горловки → призыв 01.07.1941", "story": "Уроженец Курской области, до войны работал мастером и начальником участка на шахте им. Румянцева в Горловке. Призван Горловским ГВК 01.07.1941; в мае 1942 г. под Харьковом попал в плен (шталаг XI A), где погиб.", "url": "https://www.moypolk.ru/soldier/lukashov-illarion-egorovich"}, {"fio": "Турба А. Ф. и Бурцев Н. С.", "years": "1914–1961 / 1905–1943", "pattern": "383-я и 395-я «шахтёрские» дивизии Донбасса", "story": "Две знаковые горняцкие дивизии, комплектовавшиеся шахтёрами Горловки и Донбасса в августе–сентябре 1941 г.: Турба А. Ф. (383 сд) после тяжёлого ранения в 1943 г. комиссован и вернулся крепильщиком на шахту; курянин Бурцев Н. С. (395 сд, пулемётчик) погиб на Кавказе в 1943 г.", "url": "https://www.moypolk.ru/soldier/turba-andrey-fedorovich"}, {"fio": "Бахалов Г. И. и Березина К. А.", "years": "1921–2005 / род. 1926", "pattern": "Эвакуация в Кузбасс и послевоенное жильё пос. Комсомолец / 5-го квартала", "story": "Уроженка Курской обл. Березина жила в Горловке и была эвакуирована в Кемерово; ветеран 271-й Горловской сд Бахалов после войны жил в пос. шахты «Комсомолец» и получил новую квартиру в 1981 г., что точно соответствует эпохе застройки ж/м «5-й квартал» (Солнечный) в 1970–1980-х гг.", "url": "https://www.moypolk.ru/soldier/bahalov-georgiy-ivanovich-1"}], "archive_coverage": [{"name": "ОБД «Мемориал» (17 разделов ЦАМО)", "status": "checked", "checked_count": 148, "note": "36 мультиполевых выборок, 90 полных карточек, прочитаны сканы 1947 и 1951 гг."}, {"name": "Poisk.re (зеркало ЦАМО / Подвиг / Дорога)", "status": "checked", "checked_count": 146, "note": "Сплошной скан военкоматов (118), ВПП (79), ГУК, наград и юбилейки 1985 г. по Павловичу, Дмитриевичу, Фёдоровичу, Федосеевичу."}, {"name": "Книга Памяти г. Горловки (pg.pdf)", "status": "checked", "checked_count": 642, "note": "642 упоминания Курской обл., найден Василий Дмитриевич Алексеев с шахты «Комсомолец»."}, {"name": "Открытый список (OpenList API)", "status": "checked", "checked_count": 63, "note": "Проверены все 63 страницы «Алексеев Яков» — 0 совпадений по Курской/Донецкой обл."}, {"name": "Бессмертный полк / Полк РФ / Победа 1945", "status": "checked", "checked_count": 21, "note": "Перебор по 21 отчеству и 7 угольным регионам эвакуации; собраны 15 тёзок и 8 похожих историй."}, {"name": "GWAR (ПМВ 1914–1918) + Old-Kursk.ru", "status": "checked", "checked_count": 12, "note": "Найдены курские Алексеевы старшего поколения (Обоянский, Путивльский уезды, с. Ольшанка)."}, {"name": "Открытые реестры и базы Горловки", "status": "checked", "checked_count": 18, "note": "Найдены А. Н. Алексеев (ул. Герцена, 33) и ИП В. Е. Алексеева (Горловка)."}, {"name": "Память народа (pamyat-naroda.ru)", "status": "restricted", "checked_count": 0, "note": "Антибот-проверка безопасности (не обходилась; массив перекрыт через ОБД и Poisk.re)."}, {"name": "ГАКО (Ф. 217, Ф. Р-2795) / ЕАИС КО", "status": "offline", "checked_count": 0, "note": "ЕАИС kga.rkursk.ru работает по Госуслугам (платно); требуется знать конкретный уезд и год."}, {"name": "ГАБО (Ф. 135–139, 169, Ф. Р-1717)", "status": "offline", "checked_count": 0, "note": "Онлайн-сканов нет (только читальный зал в Белгороде); хранит 4 из 5 главных шахтёрских уездов."}, {"name": "ЗАГСы Горловки 1981–1982 (ЕГР ЗАГС РФ)", "status": "offline", "checked_count": 0, "note": "Закрыты законом о персданных (75 лет), НО с фев. 2025 г. доступны через любой ЗАГС РФ!"}], "roadmap": [{"step": "01", "priority": "КРИТИЧЕСКИЙ — СДЕЛАТЬ ПЕРВЫМ", "title": "ЗАГС: получить Справку о смерти 1981–1982 гг. «с иными сведениями»", "what_gives": "Мгновенно раскроет ОТЧЕСТВО, точную дату рождения, конкретное СЕЛО и район в Курской области, последний адрес (ул. Герцена или 5-й квартал) и ФИО заявителя (вероятно сына Евгения).", "how": "С февраля 2025 г. ЗАГСы ДНР подключены к ЕГР ЗАГС РФ. Придите в любой отдел ЗАГС РФ с документами, подтверждающими родство (и проверьте параллельно свидетельство о рождении Евгения Яковлевича — в нём сразу написано отчество отца!). Обязательно просите именно «Справку о смерти с указанием иных сведений», а не обычное свидетельство.", "contacts": ["Горловский городской / ЦГР ЗАГС (ул. Герцена): 284646, г. Горловка, пр. Победы, 94 | +7 (85642) 2-15-86, 2-15-88 | gorlgorzags@minjust-dnr.ru", "Калининский ЗАГС (5-й квартал / Солнечный): 284609, г. Горловка, ул. Горловской Дивизии, 30/32 | +7 (856) 424-42-84 | kalingorlzags@minjust-dnr.ru", "Никитовский ЗАГС (пос. шахты «Комсомолец»): 284630, г. Горловка, ул. Игнатченко, 4 | +7 (85642) 4-84-65 | nikgorlzags@minjust-dnr.ru", "Архив ЗАГС в Донецке (вторые экземпляры книг): г. Донецк, ул. Университетская, д. 13"], "template_id": "tpl-zags"}, {"step": "02", "priority": "ВЫСОКИЙ ПРИОРИТЕТ", "title": "Трудовой архив шахты «Комсомолец» (ГП «Артемуголь») и Кладбища", "what_gives": "Личная карточка работника формы Т-2 и приказы по кадрам (отчество, дата и место рождения, дата поступления на шахту до 1941 г., эвакуация в Прокопьевск, состав семьи) + точная дата смерти и участок захоронения 1981–1982 гг.", "how": "С 01.01.2018 кадровые фонды ликвидированных шахт ГП «Артемуголь» (вкл. шахту «Комсомолец») переданы в Архивное управление администрации г. Горловки. Книги захоронений 1981–1982 гг. ведёт ГП «Ритуал» (приоритет: Центральные кладбища № 1–3 на ул. Интернациональной, пос. шахты «Комсомолец» на ул. Артезианской, пос. Кондратьевка на ул. Утина).", "contacts": ["Архивное управление администрации г. Горловки (фонды шахты «Комсомолец»): г. Горловка, ул. Рудакова, д. 33, 2-й этаж | +7 (85642) 4-30-41 | archivny.otdel@admin-gorlovka.ru", "ГКУ «Государственный архив ДНР» (довоенный трест «Артемуголь»): 283086, г. Донецк, пр. Лагутенко, 12 | +7 (856) 303-21-14 | spravki-arcdnr@yandex.ru", "ГП «Ритуал» г. Горловки (кладбищенские книги 1981–1982): +7 (949) 333-50-68 | ул. Гагарина, 32 и ул. 60-летия СССР, 36 (+7 (949) 336-87-17)"], "template_id": "tpl-mine"}, {"step": "03", "priority": "СРАЗУ ПОСЛЕ УСТАНОВЛЕНИЯ ОТЧЕСТВА", "title": "Военный блок: Архив ВММ (ранения), ЦАМО (Подольск) и Военкомат Горловки", "what_gives": "Точные номера эвакогоспиталей, даты и диагнозы ранений, номера воинских частей (чтобы окончательно подтвердить или опровергнуть кандидата №1 Якова Павловича 1910 г.р. либо найти другого!), наградные листы и учётную карточку.", "how": "Первым делом сравнить полученное из ЗАГСа отчество и дату рождения с Яковом Павловичем (06.11.1910). Если совпадёт — сразу запросить его УПК (Шкаф 4 Ящик 33) и наградной лист Ф. 33 Оп. 744808 Д. 1285 в ЦАМО. Если отчество другое — подать запрос по ранениям в Архив ВММ (СПб) и по послевоенному учёту в Военкомат г. Горловки.", "contacts": ["Филиал ЦАМО (Архив военно-медицинских документов — РАНЕНИЯ): 191180, г. Санкт-Петербург, Лазаретный пер., д. 2 | www.mil.ru", "ЦАМО РФ (наградные, УПК, личные дела): 142100, Московская обл., г. Подольск, ул. Кирова, д. 74", "Военный комиссариат г. Горловки: 284610, г. Горловка, ул. Возняка, д. 1 | +7 (949) 301-40-37, +7 (8564) 24-22-50"], "template_id": "tpl-vmm"}, {"step": "04", "priority": "ФИНАЛ — ПОИСК КОРНЕЙ И РОЖДЕНИЯ", "title": "Метрические книги и ЗАГСы 1895–1925 гг.: ГАКО (Курск) или ГАБО (Белгород)", "what_gives": "Актовая или метрическая запись о рождении Якова Алексеева: полные имена отца и матери, девичья фамилия матери, сословие, приход, восприемники (крёстные) — выход вглубь рода на XIX век.", "how": "Сопоставьте найденный в Шаге 1 район с разделом Курской области 1954 года! Если это южный район (Белгородский, Грайворонский, Корочанский, Новооскольский, Старооскольский, Прохоровский, Шебекинский/Больше-Троицкий и др.) — обращаться в ГАБО (Белгород). Если север/центр (Курский, Обоянский, Пристенский, Щигровский, Фатежский, Суджанский, Льговский) — в ГАКО (Курск) или удалённо через ЕАИС КО (kga.rkursk.ru по Госуслугам).", "contacts": ["ГАКО (Курск): 305000, г. Курск, ул. Ленина, д. 57 | Ф. 217 (метрики 1744–1922), Ф. Р-2795 (ЗАГС 1918–1925) | ЕАИС: https://kga.rkursk.ru/ | gosarhiv-kursk@yandex.ru", "ГАБО (Белгород): 308024, г. Белгород, ул. Мокроусова, д. 14 | Ф. 135–139, 169 (метрики), Ф. Р-1717 (ЗАГС 1919–1925) | https://belarchive.ru/ | gabo@belgov.ru", "Комитет ЗАГС Курской обл. (акты с 1926 г., форма № 25): 305002, г. Курск, ул. Марата, д. 9 | kom.zags@rkursk.ru"], "template_id": "tpl-kursk"}], "templates": {"tpl-zags": {"title": "Заявление в отдел ЗАГС (через ЕГР ЗАГС РФ) — справка о смерти 1981–1982 гг.", "body": "В отдел ЗАГС (для межведомственного запроса в Горловский городской / Калининский / Никитовский отделы ЗАГС и Архив ЗАГС г. Донецка ДНР)\n\nЗАЯВЛЕНИЕ О ВЫДАЧЕ СПРАВКИ О СМЕРТИ С УКАЗАНИЕМ ИНЫХ СВЕДЕНИЙ\n\nПрошу выдать повторную справку о государственной регистрации смерти с ОБЯЗАТЕЛЬНЫМ указанием всех иных сведений из актовой записи (отчество, точная дата и место рождения, последний адрес проживания, причина смерти и сведения о заявителе) в отношении моего родственника:\n— Фамилия, имя: Алексеев Яков [отчество неизвестно, проверить варианты: Павлович / Дмитриевич / иные]\n— Ориентировочный период смерти: 1981–1982 гг.\n— Место проживания и смерти: УССР, Донецкая область, г. Горловка (проверить Центрально-Городской район — ул. Герцена; Калининский район — ж/м 5-й квартал / Солнечный; Никитовский район — пос. шахты «Комсомолец»)\n— Известный член семьи (сын): Алексеев Евгений Яковлевич.\n\nДокументы, подтверждающие родство, прилагаю.\nДата: «___» _________ 2026 г.   Подпись: ____________"}, "tpl-mine": {"title": "Запрос в Архивное управление г. Горловки (фонды шахты «Комсомолец» / ГП «Артемуголь»)", "body": "В Архивное управление администрации г. Горловка\n284601, ДНР, г. Горловка, ул. Рудакова, д. 33 (archivny.otdel@admin-gorlovka.ru)\n\nЗАПРОС О ПОИСКЕ ЛИЧНОЙ КАРТОЧКИ (Ф. Т-2) И ПРИКАЗОВ ПО ЛИЧНОМУ СОСТАВУ\n\nПрошу провести архивный поиск сведений о трудовой деятельности и анкетных данных моего родственника:\n— ФИО: Алексеев Яков [указать отчество после ЗАГС или «отчество не установлено»]\n— Предприятие: Шахта «Комсомолец» треста «Артемуголь» (г. Горловка)\n— Период работы: до Великой Отечественной войны (ориентировочно 1930–1941 гг.), а также возможная работа после демобилизации (1945–1981 гг.)\n— Год смерти: 1981 или 1982 гг. (проживал в г. Горловка, ул. Герцена / 5-й квартал; сын Евгений Яковлевич).\n\nПрошу сообщить сведения из личной карточки Т-2, приказов о приёме/увольнении/эвакуации и лицевых счетов: отчество, точную дату и место рождения (Курская область), адрес проживания и военный учёт.\nКонтакты для ответа: [Ваш email и телефон]"}, "tpl-vmm": {"title": "Запрос в Филиал ЦАМО (Архив ВММ, СПб) о ранениях и госпиталях ВОВ", "body": "В филиал ФГКУ «Центральный архив Министерства обороны РФ» (архив военно-медицинских документов)\n191180, г. Санкт-Петербург, Лазаретный пер., д. 2\n\nЗАПРОС О РАНЕНИЯХ И ЛЕЧЕНИИ В ГОСПИТАЛЯХ В ПЕРИОД ВОВ 1941–1945 ГГ.\n\nПрошу проверить по алфавитной картотеке раненых и больных сведения о прохождении лечения в эвакогоспиталях и медсанбатах моего родственника:\n— ФИО: Алексеев Яков [вписать точное отчество из справки ЗАГС]\n— Дата рождения: [вписать из справки ЗАГС; в т.ч. проверить 06.11.1910]\n— Место рождения: Курская область [вписать район/село] / либо г. Горловка Сталинской обл.\n— Место призыва: Горловский ГВК Сталинской обл. (либо Прокопьевский ГВК / иной военкомат эвакуации)\n— Известно, что во время ВОВ имел боевые ранения и награды; скончался в 1981–1982 гг. в г. Горловке.\n\nПрошу выдать архивную справку с указанием дат и характера ранений, номеров воинских частей и госпиталей.\nПрилагаю копии документов о родстве."}, "tpl-kursk": {"title": "Запрос в ГАКО (Курск) / ГАБО (Белгород) о рождении (1895–1925 гг.)", "body": "В ОКУ «Государственный архив Курской области» (305000, г. Курск, ул. Ленина, д. 57, gosarhiv-kursk@yandex.ru)\n[ИЛИ при отнесении района к Белгородской обл. с 1954 г. — в ОГКУ «ГАБО», 308024, г. Белгород, ул. Мокроусова, д. 14, gabo@belgov.ru]\n\nГЕНЕАЛОГИЧЕСКИЙ ЗАПРОС О ПОИСКЕ ЗАПИСИ О РОЖДЕНИИ\n\nПрошу провести поиск метрической записи (Ф. 217 ГАКО / Ф. 135–139, 169 ГАБО) либо актовой записи ЗАГС 1918–1925 гг. (Ф. Р-2795 ГАКО / Ф. Р-1717 ГАБО) о рождении:\n— ФИО: Алексеев Яков [вписать отчество из ЗАГС]\n— Дата рождения: [вписать точную дату из справки о смерти]\n— Населённый пункт и район/уезд: [вписать из справки ЗАГС / дела ЦАМО].\n\nПрошу сообщить полные сведения о родителях (ФИО, сословие, приход) и при наличии изготовить архивную справку / цифровую копию листа. Оплату по прейскуранту архива гарантирую."}}, "sources": [{"name": "ОБД «Мемориал» — Карточка УПК Я. П. Алексеева (1910, Горловка)", "cat": "ЦАМО / ВОВ", "url": "https://obd-memorial.ru/html/info.htm?id=70003098310"}, {"name": "Poisk.re — Награда Я. П. Алексеева (Медаль «За боевые заслуги», Горловский ГВК, 35 гв. сд)", "cat": "ЦАМО / Награды", "url": "https://poisk.re/awards/80515608"}, {"name": "Poisk.re — УПК офицера Я. П. Алексеева (06.11.1910, Горловка)", "cat": "ЦАМО / УПК", "url": "https://poisk.re/person/officers/3098310"}, {"name": "ОБД «Мемориал» — В. Д. Алексеев (шахта «Комсомолец», 79 гв. сд)", "cat": "ЦАМО / Горловка", "url": "https://obd-memorial.ru/html/info.htm?id=6950811"}, {"name": "ОБД «Мемориал» — В. Д. Алексеев (Курская обл., Мценск, Горловский ГВК)", "cat": "ЦАМО / Горловка", "url": "https://obd-memorial.ru/html/info.htm?id=3624067"}, {"name": "ОБД «Мемориал» — Ф. П. Алексеев (1905, Горловка, скан Горловского ГВК 21.04.1947)", "cat": "ЦАМО / Скан", "url": "https://obd-memorial.ru/html/info.htm?id=60784959"}, {"name": "ОБД «Мемориал» — А. И. Алексеев (1906, Курская обл., Пристенский р-н → Горловский ГВК)", "cat": "ЦАМО / Курск→Горловка", "url": "https://obd-memorial.ru/html/info.htm?id=58449983"}, {"name": "ОБД «Мемориал» — Я. П. Алексеев (1922, с. Быканово → Артёмовский РВК, скан 25.04.1951)", "cat": "ЦАМО / Скан", "url": "https://obd-memorial.ru/html/info.htm?id=72826736"}, {"name": "ОБД «Мемориал» — Я. Федосеевич Алексеев (15.08.1914, с. Быканово, ранен 14.11.1942)", "cat": "ЦАМО / Ранения", "url": "https://obd-memorial.ru/html/info.htm?id=80003156504"}, {"name": "Poisk.re — Награда Я. Ф. Алексеева (1893, Больше-Троицкий РВК Курской обл.)", "cat": "ЦАМО / Награды", "url": "https://poisk.re/awards/34948176"}, {"name": "Книга Памяти г. Горловки (143 стр., 642 упоминания Курской обл.)", "cat": "Горловка", "url": "https://museum.bfvitiaz.ru/wp-content/uploads/2020/05/pg.pdf"}, {"name": "MiningWiki — Шахта «Комсомолец» (г. Горловка, трест «Артемуголь»)", "cat": "Шахта", "url": "https://miningwiki.ru/wiki/%D0%A8%D0%B0%D1%85%D1%82%D0%B0_%C2%AB%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D0%B5%D1%86%C2%BB_(%D0%93%D0%BE%D1%80%D0%BB%D0%BE%D0%B2%D0%BA%D0%B0)"}, {"name": "ЕАИС Курской области (удалённый читальный зал ГАКО, Ф. 217 и Ф. Р-2795)", "cat": "Архив Курск", "url": "https://kga.rkursk.ru/"}, {"name": "Государственный архив Белгородской области (ГАБО — Ф. 135–139, 169, Р-1717)", "cat": "Архив Белгород", "url": "https://belarchive.ru/"}, {"name": "ФНС / ЕГР ЗАГС РФ (подключение ЗАГСов ДНР с февраля 2025 г.)", "cat": "ЗАГС", "url": "https://zags.nalog.gov.ru/"}, {"name": "Открытый список (проверены все 63 записи «Алексеев Яков»)", "cat": "Генеалогия", "url": "https://ru.openlist.wiki/"}, {"name": "Бессмертный полк — похожий кейс П. К. Окорокова (Горловка / Курская обл.)", "cat": "Похожие судьбы", "url": "https://www.moypolk.ru/soldier/okorokov-pavel-konstantinovich-1"}, {"name": "Бессмертный полк — похожий кейс А. И. Залуцкого (шахта «Комсомолец»)", "cat": "Похожие судьбы", "url": "https://www.moypolk.ru/soldier/zaluckiy-anton-ivanovich"}]};
+
+let state = {
+  view: 'overview',
+  tier: 'all',
+  search: '',
+  sortKey: 'score',
+  sortDir: -1,
+  selectedId: 'C01',
+  doneSteps: JSON.parse(localStorage.getItem('alekseev_done_steps_v1') || '{}')
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('is-show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('is-show'), 2600);
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('is-active'));
+  const target = document.getElementById('view-' + viewName);
+  if (target) target.classList.add('is-active');
+  document.querySelectorAll('.nav-btn, .mobile-tab').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.view === viewName);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderClues() {
+  const el = document.getElementById('cluesList');
+  el.innerHTML = DOSSIER.meta.target_clues.map(c =>
+    `<div class="clue-row"><div class="clue-k">${esc(c.label)}</div><div class="clue-v">${esc(c.value)}</div></div>`
+  ).join('');
+}
+
+function renderKpis() {
+  const el = document.getElementById('kpiStrip');
+  el.innerHTML = DOSSIER.kpis.map(k => `
+    <div class="kpi-card">
+      <div class="kpi-label">${esc(k.label)}</div>
+      <div class="kpi-val">${esc(k.value)}</div>
+      <div class="kpi-sub">${esc(k.sub)}</div>
+      <div class="kpi-trend">${esc(k.trend)}</div>
+    </div>
+  `).join('');
+}
+
+function renderReasons() {
+  const el = document.getElementById('reasonsGrid');
+  el.innerHTML = DOSSIER.why_not_found.map(r => `
+    <div class="reason-card">
+      <div class="reason-num">БАРЬЕР ${esc(r.num)}</div>
+      <div class="reason-title">${esc(r.title)}</div>
+      <div class="reason-desc">${esc(r.detail)}</div>
+    </div>
+  `).join('');
+}
+
+function renderCandidateChart() {
+  const top = DOSSIER.candidates.filter(c => c.tier === 'primary' || c.tier === 'verify');
+  const w = 520, rowH = 38, padL = 178, padR = 54, padT = 8;
+  const h = padT + top.length * rowH + 14;
+  const maxBar = w - padL - padR;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Рейтинг совпадения топ-6 кандидатов ЦАМО">`;
+  top.forEach((c, i) => {
+    const y = padT + i * rowH;
+    const bw = Math.round((c.score / 100) * maxBar);
+    const fill = c.tier === 'primary' ? '#7E2628' : '#1D5957';
+    const shortName = c.fio.replace('Алексеев ', '').slice(0, 22) + (c.fio.length > 31 ? '…' : '');
+    svg += `<text x="${padL - 10}" y="${y + 18}" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="${c.tier==='primary'?'600':'500'}" fill="#171A1E">${esc(shortName)}</text>`;
+    svg += `<text x="${padL - 10}" y="${y + 30}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#707782">${esc(c.dob)}</text>`;
+    svg += `<rect x="${padL}" y="${y + 7}" width="${maxBar}" height="18" rx="4" fill="#EFECE3"/>`;
+    svg += `<rect x="${padL}" y="${y + 7}" width="${bw}" height="18" rx="4" fill="${fill}"/>`;
+    svg += `<text x="${padL + bw + 8}" y="${y + 20}" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="${fill}">${c.score}%</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('chartCandidates').innerHTML = svg;
+}
+
+function renderCoverageChart() {
+  const items = DOSSIER.archive_coverage;
+  const w = 1140, rowH = 40, padL = 290, barWMax = 250, labelGap = 115, padT = 10;
+  const h = padT + items.length * rowH + 16;
+  const maxVal = 642;
+  const colorMap = { checked: '#1D5957', restricted: '#8F6824', offline: '#7E2628' };
+  const labelMap = { checked: 'ПРОВЕРЕНО', restricted: 'АНТИБОТ', offline: 'ЗАПРОС/ОФЛАЙН' };
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Покрытие архивных источников">`;
+  items.forEach((it, i) => {
+    const y = padT + i * rowH;
+    const col = colorMap[it.status];
+    const barW = it.checked_count > 0 ? Math.max(22, Math.round((Math.log10(it.checked_count + 1) / Math.log10(maxVal + 1)) * barWMax)) : 12;
+    svg += `<text x="${padL - 12}" y="${y + 21}" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="500" fill="#171A1E">${esc(it.name)}</text>`;
+    svg += `<rect x="${padL}" y="${y + 8}" width="${barWMax}" height="18" rx="4" fill="#EFECE3"/>`;
+    svg += `<rect x="${padL}" y="${y + 8}" width="${barW}" height="18" rx="4" fill="${col}" opacity="${it.status==='checked'?'0.92':'0.45'}"/>`;
+    const numTxt = it.checked_count > 0 ? `${it.checked_count} зап.` : labelMap[it.status];
+    svg += `<text x="${padL + barWMax + 12}" y="${y + 21}" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="${col}">${esc(numTxt)}</text>`;
+    const noteX = padL + barWMax + labelGap;
+    const shortNote = it.note.length > 68 ? it.note.slice(0, 67) + '…' : it.note;
+    svg += `<text x="${noteX}" y="${y + 21}" font-family="Rubik, sans-serif" font-size="11.5" fill="#4A505A">${esc(shortNote)}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('chartCoverage').innerHTML = svg;
+}
+
+function renderKurskSplitSvg() {
+  const svg = `
+  <svg viewBox="0 0 1160 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема разделения Курской губернии и области 1895–1954">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#707782"/>
+      </marker>
+    </defs>
+    <!-- Source Box -->
+    <rect x="12" y="56" width="236" height="184" rx="10" fill="#171A1E"/>
+    <text x="30" y="86" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#C4A96B">1895 – 1954 ГГ.</text>
+    <text x="30" y="116" font-family="Cormorant Garamond, Georgia, serif" font-size="24" font-weight="700" fill="#FFFFFF">Курская губерния</text>
+    <text x="30" y="140" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="700" fill="#FFFFFF">и Курская область</text>
+    <text x="30" y="170" font-family="Rubik, sans-serif" font-size="12" fill="#CFD4DC">15 уездов (до 1928)</text>
+    <text x="30" y="190" font-family="Rubik, sans-serif" font-size="12" fill="#CFD4DC">ЦЧО (1928–1934)</text>
+    <text x="30" y="210" font-family="Rubik, sans-serif" font-size="12" fill="#CFD4DC">До 92 районов (1935)</text>
+
+    <!-- Arrows -->
+    <path d="M248 98 C305 98, 315 44, 366 44" fill="none" stroke="#7E2628" stroke-width="2.4" marker-end="url(#arr)"/>
+    <path d="M248 128 C305 128, 315 108, 366 108" fill="none" stroke="#1D5957" stroke-width="2.4" marker-end="url(#arr)"/>
+    <path d="M248 156 C305 156, 315 168, 366 168" fill="none" stroke="#707782" stroke-width="1.8" marker-end="url(#arr)"/>
+    <path d="M248 184 C305 184, 315 220, 366 220" fill="none" stroke="#707782" stroke-width="1.8" marker-end="url(#arr)"/>
+    <path d="M248 212 C305 212, 315 270, 366 270" fill="none" stroke="#707782" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Target 1: Belgorod -->
+    <rect x="374" y="12" width="772" height="58" rx="8" fill="#F8ECEC" stroke="#D9B4B5"/>
+    <text x="392" y="36" font-family="Rubik, sans-serif" font-size="13.5" font-weight="700" fill="#7E2628">Белгородская область (с 06.01.1954) — 23 района — Архив ГАБО (Ф. 135–139, 169, Р-1717)</text>
+    <text x="392" y="56" font-family="Rubik, sans-serif" font-size="11.5" fill="#4A505A">4 из 5 главных шахтёрских уездов-доноров Донбасса: Белгородский, Новооскольский, Корочанский, Грайворонский</text>
+
+    <!-- Target 2: Kursk -->
+    <rect x="374" y="78" width="772" height="58" rx="8" fill="#E9F3F2" stroke="#B7DAD7"/>
+    <text x="392" y="102" font-family="Rubik, sans-serif" font-size="13.5" font-weight="700" fill="#1D5957">Современная Курская область — Архив ГАКО (Ф. 217 метрики, Ф. Р-2795 ЗАГС 1918–1925)</text>
+    <text x="392" y="122" font-family="Rubik, sans-serif" font-size="11.5" fill="#4A505A">Включает Обоянский уезд (с. Быканово — очаг Яковов Алексеевых), Курский, Пристенский, Суджанский, Льговский</text>
+
+    <!-- Target 3: Orel -->
+    <rect x="374" y="144" width="772" height="44" rx="8" fill="#FFFFFF" stroke="#DDD7CB"/>
+    <text x="392" y="170" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#171A1E">Орловская область (выделена в 1937 г.) — 25 северных районов (г. Мценск, Ливенский р-н) — ГАОО</text>
+
+    <!-- Target 4: Lipetsk -->
+    <rect x="374" y="196" width="772" height="44" rx="8" fill="#FFFFFF" stroke="#DDD7CB"/>
+    <text x="392" y="222" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#171A1E">Липецкая область (с 06.01.1954) — 3 района (Больше-Полянский, Воловский, Тербунский) — ГАЛО</text>
+
+    <!-- Target 5: Sumy -->
+    <rect x="374" y="248" width="772" height="44" rx="8" fill="#FFFFFF" stroke="#DDD7CB"/>
+    <text x="392" y="274" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#171A1E">Сумская область (УССР / Украина, с 1925 г.) — бывший Путивльский уезд — ГАСО / FamilySearch</text>
+  </svg>`;
+  document.getElementById('chartKurskSplit').innerHTML = svg;
+}
+
+function getFilteredCandidates() {
+  const q = state.search.trim().toLowerCase();
+  return DOSSIER.candidates.filter(c => {
+    if (state.tier !== 'all' && c.tier !== state.tier) return false;
+    if (!q) return true;
+    const blob = [c.fio, c.dob, c.birth_place, c.draft, c.rank_unit, c.awards, c.wounds, c.outcome, c.discrepancy, c.archive_ref].join(' ').toLowerCase();
+    return blob.includes(q);
+  }).sort((a, b) => {
+    const k = state.sortKey;
+    const va = a[k] ?? '', vb = b[k] ?? '';
+    if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * state.sortDir;
+    return String(va).localeCompare(String(vb), 'ru') * state.sortDir;
+  });
+}
+
+function scoreClass(c) {
+  if (c.tier === 'primary') return 'score-hi';
+  if (c.tier === 'verify') return 'score-mid';
+  if (c.tier === 'relative') return 'score-rel';
+  return 'score-lo';
+}
+
+function tierTagClass(tier) {
+  if (tier === 'primary') return 'tag-accent';
+  if (tier === 'verify') return 'tag-teal';
+  if (tier === 'relative') return 'tag-brass';
+  return 'tag-muted';
+}
+
+function renderCandidatesTable() {
+  const rows = getFilteredCandidates();
+  document.getElementById('candCountTag').textContent = `Показано: ${rows.length} из ${DOSSIER.candidates.length}`;
+  const tbody = document.getElementById('candTbody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:26px; color:var(--color-ink-3);">По текущему фильтру и запросу записей не найдено. Попробуйте очистить поиск.</td></tr>`;
+    document.getElementById('candDetailBox').innerHTML = '<div style="color:var(--color-ink-3);">Выберите запись в таблице для просмотра подробностей.</div>';
+    return;
+  }
+  if (!rows.some(r => r.id === state.selectedId)) {
+    state.selectedId = rows[0].id;
+  }
+  tbody.innerHTML = rows.map(c => `
+    <tr data-id="${esc(c.id)}" class="${c.id === state.selectedId ? 'is-selected' : ''}">
+      <td><span class="score-pill ${scoreClass(c)}">${c.score}%</span></td>
+      <td>
+        <div style="font-weight:600; color:var(--color-ink);">${esc(c.fio)}</div>
+        <div style="font-size:11.5px; color:var(--color-ink-3); font-family:var(--font-mono); margin-top:2px;">${esc(c.id)}</div>
+      </td>
+      <td style="font-family:var(--font-mono); white-space:nowrap;">${esc(c.dob)}</td>
+      <td>${esc(c.birth_place)}</td>
+      <td>${esc(c.draft)}</td>
+      <td>
+        <span class="tag ${tierTagClass(c.tier)}">${esc(c.tier_label)}</span>
+        <div style="font-size:11.5px; color:var(--color-ink-2); margin-top:4px;">${esc(c.jubilee_1985)}</div>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+    tr.addEventListener('click', () => {
+      state.selectedId = tr.dataset.id;
+      renderCandidatesTable();
+    });
+  });
+
+  renderCandidateDetail();
+}
+
+function renderCandidateDetail() {
+  const c = DOSSIER.candidates.find(x => x.id === state.selectedId);
+  const box = document.getElementById('candDetailBox');
+  if (!c) return;
+  box.innerHTML = `
+    <div class="card-head" style="margin-bottom:10px;">
+      <div>
+        <span class="tag ${tierTagClass(c.tier)}">${esc(c.tier_label)} &middot; Балл ${c.score}%</span>
+        <h3 style="font-family:var(--font-display); font-size:26px; margin:6px 0 0;">${esc(c.fio)} (${esc(c.dob)})</h3>
+      </div>
+      <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--color-ink-3);">${esc(c.archive_ref)}</span>
+    </div>
+    <dl class="spec-dl">
+      <dt>Место рождения</dt><dd>${esc(c.birth_place)}</dd>
+      <dt>Призыв / военкомат</dt><dd>${esc(c.draft)}</dd>
+      <dt>Звание и части</dt><dd>${esc(c.rank_unit)}</dd>
+      <dt>Награды</dt><dd>${esc(c.awards)}</dd>
+      <dt>Ранения / госпитали</dt><dd>${esc(c.wounds)}</dd>
+      <dt>Итог службы</dt><dd>${esc(c.outcome)}</dd>
+      <dt>Проверка 1985 г.</dt><dd><strong>${esc(c.jubilee_1985)}</strong></dd>
+      <dt>Аналитика и нюансы</dt><dd>${esc(c.discrepancy)}</dd>
+    </dl>
+    <div class="links-row">
+      ${c.links.map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} &nearr;</a>`).join('')}
+    </div>
+  `;
+}
+
+function renderGorlovkaLeads() {
+  const q = state.search.trim().toLowerCase();
+  const list = DOSSIER.gorlovka_leads.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+  document.getElementById('gorlovkaLeadsGrid').innerHTML = list.map(l => `
+    <div class="story-card">
+      <div class="kicker-row" style="margin-bottom:2px;">
+        <span class="tag tag-brass">${esc(l.type)}</span>
+        <span class="story-years">р. ${esc(l.dob)}</span>
+      </div>
+      <h3 class="card-h3">${esc(l.name)}</h3>
+      <div style="font-family:var(--font-mono); font-size:12px; color:var(--color-teal);">${esc(l.address)}</div>
+      <p style="margin:0; font-size:13.5px; color:var(--color-ink-2);">${esc(l.assessment)}</p>
+      <div style="margin-top:auto; padding-top:8px; font-size:11.5px; color:var(--color-ink-3); font-family:var(--font-mono);">Источник: ${esc(l.source)}</div>
+    </div>
+  `).join('') || '<p style="color:var(--color-ink-3);">Нет совпадений по фильтру поиска.</p>';
+}
+
+function renderStories() {
+  const q = state.search.trim().toLowerCase();
+  const list = DOSSIER.similar_stories.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+  document.getElementById('storiesGrid').innerHTML = list.map(s => `
+    <div class="story-card">
+      <div class="kicker-row" style="margin-bottom:2px;">
+        <span class="tag tag-teal">${esc(s.pattern)}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+        <h3 class="card-h3">${esc(s.fio)}</h3>
+        <span class="story-years">${esc(s.years)}</span>
+      </div>
+      <p style="margin:0; font-size:13.5px; color:var(--color-ink-2);">${esc(s.story)}</p>
+      <div class="links-row" style="margin-top:auto; padding-top:6px;">
+        <a class="ext-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Открыть первоисточник &nearr;</a>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--color-ink-3);">Нет совпадений по фильтру поиска.</p>';
+}
+
+function renderRoadmap() {
+  const listEl = document.getElementById('roadmapList');
+  listEl.innerHTML = DOSSIER.roadmap.map(r => {
+    const done = !!state.doneSteps[r.step];
+    const tpl = DOSSIER.templates[r.template_id];
+    return `
+      <article class="step-card">
+        <div class="step-header">
+          <div class="step-num-wrap">
+            <div class="step-circle">${esc(r.step)}</div>
+            <div>
+              <span class="tag ${r.step==='01'?'tag-accent':'tag-teal'}">${esc(r.priority)}</span>
+              <h3 style="font-family:var(--font-display); font-size:25px; margin:4px 0 0; line-height:1.15;">${esc(r.title)}</h3>
+            </div>
+          </div>
+          <button type="button" class="check-toggle ${done?'is-done':''}" data-step="${esc(r.step)}">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>${done ? 'Выполнено' : 'Отметить выполненным'}</span>
+          </button>
+        </div>
+        <p style="margin:0 0 8px;"><strong>Что даст этот шаг:</strong> ${esc(r.what_gives)}</p>
+        <p style="margin:0 0 10px; color:var(--color-ink-2);"><strong>Порядок действий:</strong> ${esc(r.how)}</p>
+        <div class="contacts-list">
+          ${r.contacts.map(c => `<div>${esc(c)}</div>`).join('')}
+        </div>
+        <div class="tpl-box">
+          <div class="tpl-head">
+            <span>${esc(tpl.title)}</span>
+            <button type="button" class="btn" data-copy-tpl="${esc(r.template_id)}" style="min-height:30px; padding:4px 10px; font-size:12px;">Скопировать шаблон</button>
+          </div>
+          <pre class="tpl-pre">${esc(tpl.body)}</pre>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.check-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const s = btn.dataset.step;
+      state.doneSteps[s] = !state.doneSteps[s];
+      localStorage.setItem('alekseev_done_steps_v1', JSON.stringify(state.doneSteps));
+      updateRoadmapBadges();
+      renderRoadmap();
+    });
+  });
+
+  listEl.querySelectorAll('[data-copy-tpl]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const txt = DOSSIER.templates[btn.dataset.copyTpl].body;
+      navigator.clipboard?.writeText(txt).then(() => showToast('Шаблон запроса скопирован в буфер обмена')).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        showToast('Шаблон запроса скопирован');
+      });
+    });
+  });
+  updateRoadmapBadges();
+}
+
+function updateRoadmapBadges() {
+  const doneCount = DOSSIER.roadmap.filter(r => state.doneSteps[r.step]).length;
+  document.getElementById('doneCountBadge').textContent = `${doneCount}/${DOSSIER.roadmap.length}`;
+  document.getElementById('roadmapProgressTag').textContent = `Выполнено: ${doneCount} из ${DOSSIER.roadmap.length}`;
+}
+
+function renderSources() {
+  const q = state.search.trim().toLowerCase();
+  const rows = DOSSIER.sources.filter(s => !q || (s.name + ' ' + s.cat + ' ' + s.url).toLowerCase().includes(q));
+  document.getElementById('sourcesTbody').innerHTML = rows.map(s => `
+    <tr>
+      <td><span class="tag tag-slate">${esc(s.cat)}</span></td>
+      <td style="font-weight:500;">${esc(s.name)}</td>
+      <td><a class="ext-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Открыть &nearr;</a></td>
+    </tr>
+  `).join('');
+}
+
+function exportCsv() {
+  const headers = ['ID','Статус','Балл','ФИО','Дата рождения','Место рождения','Военкомат','Звание и части','Награды','Ранения','Итог','1985 г.','Архив','Ссылка'];
+  const lines = [headers.join(';')];
+  DOSSIER.candidates.forEach(c => {
+    const vals = [c.id, c.tier_label, c.score, c.fio, c.dob, c.birth_place, c.draft, c.rank_unit, c.awards, c.wounds, c.outcome, c.jubilee_1985, c.archive_ref, (c.links[0]?.url || '')];
+    lines.push(vals.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';'));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'alekseev-yakov-candidates-2026-12-06.csv';
+  a.click();
+  showToast('CSV-реестр кандидатов скачан');
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(DOSSIER, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'alekseev-yakov-dossier-2026-12-06.json';
+  a.click();
+  showToast('Полное JSON-досье скачано');
+}
+
+// Init bindings
+document.querySelectorAll('.nav-btn, .mobile-tab, [data-jump]').forEach(el => {
+  el.addEventListener('click', () => switchView(el.dataset.view || el.dataset.jump));
+});
+
+document.querySelectorAll('#candFilterBar .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.tier = btn.dataset.tier;
+    document.querySelectorAll('#candFilterBar .chip').forEach(b => b.classList.toggle('is-active', b === btn));
+    renderCandidatesTable();
+  });
+});
+
+document.querySelectorAll('#candTable th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    if (state.sortKey === k) state.sortDir *= -1;
+    else { state.sortKey = k; state.sortDir = k === 'score' ? -1 : 1; }
+    renderCandidatesTable();
+  });
+});
+
+const searchInp = document.getElementById('globalSearch');
+const clearBtn = document.getElementById('clearSearch');
+searchInp.addEventListener('input', () => {
+  state.search = searchInp.value;
+  clearBtn.classList.toggle('is-visible', !!state.search);
+  renderCandidatesTable();
+  renderGorlovkaLeads();
+  renderStories();
+  renderSources();
+});
+clearBtn.addEventListener('click', () => {
+  searchInp.value = '';
+  state.search = '';
+  clearBtn.classList.remove('is-visible');
+  renderCandidatesTable();
+  renderGorlovkaLeads();
+  renderStories();
+  renderSources();
+});
+
+document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+document.getElementById('btnExportJson').addEventListener('click', exportJson);
+
+// Initial render
+renderClues();
+renderKpis();
+renderReasons();
+renderCandidateChart();
+renderCoverageChart();
+renderKurskSplitSvg();
+renderCandidatesTable();
+renderGorlovkaLeads();
+renderStories();
+renderRoadmap();
+renderSources();
+</script>
+</body>
+</html>
